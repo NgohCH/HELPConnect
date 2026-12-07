@@ -1,0 +1,21 @@
+name: helpconnect-synthetic
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: helpconnect_dev
+      POSTGRES_USER: helpconnect_dev
+      POSTGRES_PASSWORD: "${HELPCONNECT_DB_PASSWORD:?Set HELPCONNECT_DB_PASSWORD in .env before starting Docker Compose}"
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "helpconnect_dev", "-d", "helpconnect_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  pgdata:
