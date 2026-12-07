@@ -1,0 +1,10 @@
+**
+!Dockerfile.dev
+!app
+!app/**
+!tests
+!tests/**
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

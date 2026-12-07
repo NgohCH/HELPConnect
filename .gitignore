@@ -1,5 +1,14 @@
 .env
 .env.*
-!.env.example
 *.dump
 *.backup
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage/
+.evidence-local/
+/evidence/skills/
+/evidence/completed/
+*.log
+.DS_Store

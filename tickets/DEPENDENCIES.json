@@ -1,0 +1,111 @@
+[
+  {
+    "id": "T-001",
+    "title": "Fail-closed local tests",
+    "depends_on": []
+  },
+  {
+    "id": "T-002",
+    "title": "Domain glossary, ADRs and service contracts",
+    "depends_on": [
+      "T-001"
+    ]
+  },
+  {
+    "id": "T-003",
+    "title": "Persistent case creation and outbox",
+    "depends_on": [
+      "T-002"
+    ]
+  },
+  {
+    "id": "T-004",
+    "title": "Authenticated case API and row-level authorization",
+    "depends_on": [
+      "T-003"
+    ]
+  },
+  {
+    "id": "T-005",
+    "title": "Cross-department workflow vertical slice",
+    "depends_on": [
+      "T-004"
+    ]
+  },
+  {
+    "id": "T-006",
+    "title": "Mobile intake and OSC agent workspace",
+    "depends_on": [
+      "T-005"
+    ]
+  },
+  {
+    "id": "T-007",
+    "title": "Connector schemas and synthetic provider doubles",
+    "depends_on": [
+      "T-004"
+    ]
+  },
+  {
+    "id": "T-008",
+    "title": "Notification delivery and resilience",
+    "depends_on": [
+      "T-005"
+    ]
+  },
+  {
+    "id": "T-009",
+    "title": "Dependency-aware operational readiness",
+    "depends_on": [
+      "T-003"
+    ]
+  },
+  {
+    "id": "T-010",
+    "title": "Admin setup guided wizard",
+    "depends_on": [
+      "T-009"
+    ]
+  },
+  {
+    "id": "T-011",
+    "title": "Performance and security gate",
+    "depends_on": [
+      "T-006",
+      "T-007",
+      "T-008",
+      "T-013",
+      "T-014"
+    ]
+  },
+  {
+    "id": "T-012",
+    "title": "Parallel cutover and release evidence",
+    "depends_on": [
+      "T-010",
+      "T-011"
+    ]
+  },
+  {
+    "id": "T-013",
+    "title": "Privacy-preserving executive insights",
+    "depends_on": ["T-005"]
+  },
+  {
+    "id": "T-014",
+    "title": "Authorised export and retention",
+    "depends_on": ["T-004"]
+  },
+  {"id": "T-015", "title": "Student conversation and resolution", "depends_on": ["T-004"]},
+  {"id": "T-016", "title": "Agent queue and personal statistics", "depends_on": ["T-004"]},
+  {"id": "T-017", "title": "Department coordination and lead view", "depends_on": ["T-005"]},
+  {"id": "T-018", "title": "Parent and child cases", "depends_on": ["T-004"]},
+  {"id": "T-019", "title": "Scoped notification and escalation rules", "depends_on": ["T-008"]},
+  {"id": "T-020", "title": "Synthetic mailbox and attachment quarantine", "depends_on": ["T-004"]},
+  {"id": "T-021", "title": "Manager metrics and operational health", "depends_on": ["T-009"]},
+  {"id": "T-022", "title": "Audited service administration and knowledge", "depends_on": ["T-004"]},
+  {"id": "T-023", "title": "Integrated responsive role journeys", "depends_on": ["T-004"]},
+  {"id": "T-024", "title": "Academic demand and improvement register", "depends_on": ["T-004"]},
+  {"id": "T-025", "title": "Preview a proposed service workflow", "depends_on": ["T-005"]},
+  {"id": "T-026", "title": "Merge and split policy", "depends_on": ["T-004","T-005"]}
+]

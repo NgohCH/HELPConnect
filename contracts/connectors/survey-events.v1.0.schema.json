@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:helpconnect:synthetic:survey-events:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "source_system",
+    "event_type",
+    "occurred_at",
+    "correlation_id",
+    "data_classification",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "source_system": {
+      "const": "survey-platform"
+    },
+    "event_type": {
+      "enum": [
+        "feedback.anonymous.submitted",
+        "feedback.followup.requested"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z(?![\\s\\S])"
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "data_classification": {
+      "const": "internal"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "subject_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(?![\\s\\S])"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "event_type": {
+          "const": "feedback.anonymous.submitted"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feedback_ref"
+          ],
+          "properties": {
+            "feedback_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(?![\\s\\S])"
+            },
+            "identity_hint": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(?![\\s\\S])"
+            }
+          }
+        }
+      }
+    },
+    {
+      "required": [
+        "subject_ref"
+      ],
+      "properties": {
+        "event_type": {
+          "const": "feedback.followup.requested"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feedback_ref",
+            "followup_allowed"
+          ],
+          "properties": {
+            "feedback_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(?![\\s\\S])"
+            },
+            "followup_allowed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

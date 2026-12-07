@@ -1,0 +1,41 @@
+# Development only. The isolated case-ledger test fixture is run separately.
+services:
+  scaffold:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      APP_ENV: development
+      PORT: '8080'
+    ports:
+      - '127.0.0.1:8080:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+  postgres:
+    image: postgres:16
+    profiles: ["database"]
+    environment:
+      POSTGRES_DB: help_service_dev
+      POSTGRES_USER: help_service_dev
+      POSTGRES_PASSWORD: ${DEV_DB_PASSWORD:?Set DEV_DB_PASSWORD in .env for database profile}
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - devdb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U help_service_dev -d help_service_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  devdb:

@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Service reports | HELP Connect</title>
+  <link rel="stylesheet" href="/reporting/reports.css">
+  <script src="/reporting/reports.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to report</a>
+  <aside><p class="brand"><b>HELP</b> Connect</p><nav aria-label="Service reports">
+    <a href="/reporting/manager">Manager overview</a><a href="/reporting/executive">Executive insights</a>
+  </nav></aside>
+  <div class="workspace"><header><span>Service experience platform</span><button id="sign-out" type="button" hidden>Sign out</button></header>
+  <main id="main"><h1 id="title" tabindex="-1">Service reports</h1>
+    <p id="alert" role="alert"></p><p id="announcement" class="sr" role="status"></p>
+    <form id="role-signin" class="panel"><label>Synthetic test account <select id="account" required><option value="">Choose an account</option></select></label><button>Sign in</button></form>
+    <section id="workspace" hidden>
+      <details id="team-work" class="panel" hidden>
+        <summary>Open team work</summary>
+        <form id="team-filters" class="filters">
+          <label>Assignee <select name="assignee"><option value="">All assignees</option><option value="unassigned">Unassigned</option></select></label>
+          <label>Status <select name="status"><option value="">All open statuses</option></select></label>
+          <label>Deadline <select name="deadline"><option value="">Any deadline</option><option value="soon">Due in the next 24 hours</option><option value="overdue">Overdue</option></select></label>
+          <button>Show work</button>
+        </form>
+        <p id="team-notice" role="status"></p>
+        <div id="team-results"></div>
+        <div class="controls"><button id="team-previous" type="button" hidden>Previous work page</button><button id="team-next" type="button" hidden>Next work page</button></div>
+        <form id="team-assignment" class="filters" hidden>
+          <h3 id="team-current" tabindex="-1">Current assignment</h3>
+          <label>New assignee <select name="assignee" required></select></label>
+          <label>Internal reason <input name="context" maxlength="1000" required></label>
+          <button>Reassign case</button>
+        </form>
+      </details>
+      <form id="filters" class="panel filters">
+        <div id="manager-fields" class="filters"><label>From <input id="from" type="date" required></label>
+          <label>Until (exclusive) <input id="until" type="date" required></label>
+          <label>Service <select id="service"><option value="">All permitted services</option></select></label>
+          <label>Agent <select id="agent"><option value="">All permitted agents</option></select></label>
+          <label>Department <select id="department"><option value="">All permitted departments</option></select></label></div>
+        <div id="executive-fields" class="filters" hidden><label>Academic year <input id="year" type="number" min="2000" max="2100" step="1"></label>
+          <label>Service <select id="academic-service"><option value="general">General support</option><option value="moodle-access">Moodle access</option></select></label></div>
+        <button>Apply filters</button>
+      </form>
+      <details id="prevention" class="panel" hidden>
+        <summary>Academic demand and improvement actions</summary>
+        <form id="academic-filters" class="filters">
+          <label>Service <select name="service"><option value="general">General support</option><option value="moodle-access">Moodle access</option></select></label>
+          <label>Academic period <select name="term"><option value="orientation">Orientation</option><option value="teaching">Teaching</option><option value="assessment">Assessment</option></select></label>
+          <label>Academic year <input name="year" type="number" min="2000" max="2100" required></label>
+          <label>Week of period <input name="week" type="number" min="1" max="52" value="1" required></label>
+          <button>Compare weeks</button>
+        </form>
+        <div id="academic-result" aria-live="polite"></div>
+        <form id="proposal" hidden><label>Improvement <select name="measure"><option value="review_access_guidance">Review access guidance</option><option value="review_service_capacity">Review service capacity</option></select></label>
+          <label>Due date <input type="date" name="due" required></label><button>Propose action</button></form>
+      </details>
+      <div id="result" aria-live="off"></div>
+      <section id="actions" class="controls" hidden><button type="button" id="details">View contributing cases</button><button type="button" id="export">Download aggregate report</button></section>
+      <section id="detail" hidden><h2 tabindex="-1" id="detail-title">Contributing cases</h2><div id="case-list" class="panel"></div>
+        <div class="controls"><button id="previous" type="button">Previous page</button><button id="next" type="button">Next page</button></div></section>
+    </section>
+  </main></div>
+</body></html>

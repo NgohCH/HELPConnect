@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Department workspace | HELP Connect</title>
+  <link rel="stylesheet" href="/department/style.css"><script src="/department/workspace.js" defer></script>
+</head>
+<body>
+  <header><div class="shell mast"><strong>HELP Connect</strong><span>Department services</span></div></header>
+  <main class="shell">
+    <h1>Department workspace</h1>
+    <!-- named IT workspace -->
+    <form id="account">
+      <label>Fixture department <input id="department" required pattern="[a-z][a-z0-9-]{0,31}" value="finance"></label>
+      <label>Duty <select id="duty"><option value="primary">Department lead</option><option value="relief">Relief staff</option></select></label>
+      <button>Open workspace</button>
+    </form>
+    <p id="notice" role="status"></p>
+    <section id="board" hidden>
+      <div class="heading"><h2 id="board-title"></h2><button id="refresh">Refresh</button></div>
+      <div class="heading">
+        <label>Work view <select id="work-view"><option value="team">Team work</option><option value="mine">My work</option></select></label>
+        <label>Assignee <select id="task-duty"><option value="">All assignees</option><option value="named">Named engineer</option><option value="primary">Department duty</option><option value="relief">Relief staff</option></select></label>
+        <label>Status <select id="task-state"><option value="">All open statuses</option><option value="blocked">Blocked</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option></select></label>
+        <label>Deadline <select id="task-deadline"><option value="">Any deadline</option><option value="soon">Due in the next 24 hours</option><option value="overdue">Overdue</option></select></label>
+      </div>
+      <dl id="totals"></dl><h2>Tasks</h2><div id="tasks"></div>
+    </section>
+  </main>
+</body>
+</html>
