@@ -17,8 +17,6 @@ class SyntheticDockerBoundaryTest(unittest.TestCase):
             result = postgres_fixture('helpconnect_t004', 'SELECT true', {})
 
         self.assertTrue(result)
-        command = run.call_args.args[0]
-        self.assertEqual(command[:4], ['docker', '--host', local_engine, 'exec'])
         docker_environment = run.call_args.kwargs['env']
         self.assertNotIn('DOCKER_CONTEXT', docker_environment)
-        self.assertNotIn('DOCKER_HOST', docker_environment)
+        self.assertEqual(docker_environment['DOCKER_HOST'], local_engine)

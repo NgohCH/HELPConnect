@@ -86,6 +86,41 @@ try {
   }
 
   const browser = await send('Browser.getVersion');
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, mobile: true, deviceScaleFactor: 1,
+  });
+  await navigate(intake + '/intake', '#fixture');
+  await value('#fixture', 'synthetic-a');
+  await press('#fixture-form button');
+  await until(() => visible('#intake-form > button'), 'student intake');
+  await value('#description', 'Synthetic browser receipt recovery for Moodle');
+  await value('#category', 'access');
+  await evaluate('document.querySelector("#category").dispatchEvent(new Event("change"))');
+  await value('#affected_service', 'moodle');
+  await evaluate(`(() => {
+    const originalFetch = window.fetch;
+    window.fetch = async (resource, options) => {
+      const response = await originalFetch(resource, options);
+      const url = new URL(resource, location.origin);
+      if (url.pathname === '/intake/cases' && options?.method === 'POST' && response.ok) {
+        window.fetch = originalFetch;
+        throw new TypeError('Synthetic lost acknowledgement');
+      }
+      return response;
+    };
+  })()`);
+  await press('#intake-form > button');
+  await until(async () => (await text('#alert')).includes('Could not confirm'), 'lost acknowledgement');
+  await press('#recover-submission');
+  await until(async () => (await text('#case-heading')) === 'Request received', 'recovered receipt');
+  const reference = (await text('#case-details dd')).trim();
+  assert.match(reference, /^[0-9a-f-]{36}$/);
+  const board = await request(department, '/department/tasks', 'synthetic-it');
+  assert.equal(board.status, 200);
+  assert.equal(board.value.tasks.filter(task => task.case_id === reference).length, 1);
+  assert.equal((await request(intake, '/intake/cases/' + reference, 'synthetic-b')).status, 404);
+  console.log(browser.product, '390 x 844 requester submission, recovered receipt and scoped IT task passed.');
+
   const first = 'synthetic-engineer:farah', incoming = 'synthetic-engineer:jason';
   const firstWork = await request(department, '/department/my-work', first);
   assert.equal(firstWork.status, 200);

@@ -127,12 +127,11 @@ def postgres_fixture(database, sql, arguments, *, role='helpconnect_case_api', s
         statement = f'SET statement_timeout = {int(statement_timeout_ms)};\n' + statement
     docker_environment = os.environ.copy()
     docker_environment.pop('DOCKER_CONTEXT', None)
-    docker_environment.pop('DOCKER_HOST', None)
-    engine = ('npipe:////./pipe/docker_engine' if os.name == 'nt'
-              else 'unix:///var/run/docker.sock')
+    docker_environment['DOCKER_HOST'] = ('npipe:////./pipe/docker_engine' if os.name == 'nt'
+                                         else 'unix:///var/run/docker.sock')
     try:
         result = subprocess.run(
-            ['docker', '--host', engine, 'exec', '-i', ledger_container('helpconnect_t004'), 'psql', '-XqAt',
+            ['docker', 'exec', '-i', ledger_container('helpconnect_t004'), 'psql', '-XqAt',
              '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose',
              '-U', 'helpconnect_t004', '-d', database],
             env=docker_environment, input=statement, capture_output=True, encoding='utf-8', timeout=8,

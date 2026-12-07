@@ -4,9 +4,6 @@ on:
   pull_request:
 permissions:
   contents: read
-# Compose interpolates the disabled database profile during scaffold commands.
-env:
-  DEV_DB_PASSWORD: unused-scaffold-ci-placeholder
 jobs:
   unit-and-quality:
     runs-on: ubuntu-latest

@@ -10,5 +10,5 @@ else
   echo 'WARN: Docker unavailable; container checks NOT RUN'
 fi
 if command -v git >/dev/null 2>&1; then git --version; else echo 'WARN: Git missing'; fi
-if [ -f .env ]; then echo 'Found local .env (excluded from Git)'; else echo 'NOTE: .env not present; optional database profile will require it'; fi
+if [ -f .env ]; then echo 'Found local .env (excluded from Git)'; else echo 'NOTE: .env not present; see the README for local Compose database credentials'; fi
 printf '%s\n' 'Preflight complete; warnings must be addressed before relevant release gates.'

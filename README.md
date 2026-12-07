@@ -11,9 +11,10 @@ Use fictional people, cases and events. Use local fixtures or test doubles for i
 With Docker Desktop running in Linux container mode, open PowerShell in this directory and run:
 
 ```powershell
-if (-not (Test-Path -LiteralPath .env)) {
+if (-not (Test-Path -LiteralPath .env) -or
+    -not (Select-String -LiteralPath .env -Pattern '^HELPCONNECT_DB_PASSWORD=.+$' -Quiet)) {
     $helpconnectPassword = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
-    "HELPCONNECT_DB_PASSWORD=$helpconnectPassword" | Set-Content -LiteralPath .env -Encoding ascii
+    "`nHELPCONNECT_DB_PASSWORD=$helpconnectPassword" | Add-Content -LiteralPath .env -Encoding ascii
 }
 docker compose up -d --wait db
 docker compose exec -T db psql -U helpconnect_dev -d helpconnect_dev -v ON_ERROR_STOP=1 -c "SELECT 1;"
@@ -22,6 +23,8 @@ docker compose exec -T db psql -U helpconnect_dev -d helpconnect_dev -v ON_ERROR
 The database listens at `127.0.0.1:55432`. Both the local database name and development user are `helpconnect_dev`. Use the password in the local `.env` file. The named volume preserves data when you run `docker compose down`. Keep the existing `.env` with its volume. The PostgreSQL image applies initial credentials when it creates a new database directory.
 
 If another service owns port 55432, set `$env:HELPCONNECT_DB_PORT = '55433'` before running Compose. The database still binds to loopback.
+
+The separate `compose.dev.yml` file runs the HTTP liveness scaffold and requires no database credentials.
 
 ## Run the application and tests
 

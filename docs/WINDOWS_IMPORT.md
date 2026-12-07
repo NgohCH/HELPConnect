@@ -6,6 +6,7 @@
 - The T-005 replay regression vendors the five historical synthetic writer inputs from `98440b8b01a6d63a3fdee34af4dbcc8444a25bd6` so fresh GitHub clones can run the same regression. Local completion markers refer to Windows ancestors and remain local. A historical technical pass does not transfer a ticket completion marker to the GitHub snapshot.
 - The SC-04 Docker boundary regression verifies that the case API and workers select the host's local Docker engine even when a remote Docker context is configured. The public scaffold build context includes application and unit test source only.
 - Keep raw attestations and completion markers in the ignored local evidence directories. Publish a reviewed, sanitised summary with each PR. Required completion and release checks still need the underlying local evidence.
+- The public browser harness covers a lost intake acknowledgement and named engineer journeys. Historical browser scripts for recovery-handle order, queue paging and focus, and the broader role walkthrough remain in the Windows checkout with their evidence. The imported HTTP suite retains its applicable receipt, paging and restore tests. The broader populated-restore walkthrough is a separate acceptance check.
 
 ## Acceptance and next package
 
