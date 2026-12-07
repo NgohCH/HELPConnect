@@ -1,0 +1,699 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>HELPConnect | Service desk</title>
+<style>
+:root{--ink:#152734;--muted:#51636e;--line:#d9e1e4;--ground:#f4f6f6;--red:#b52138;--red-d:#8b152a;--teal:#176b65;--blue:#365e93;--ochre:#80551b;--nav:#132c37;--panel:#fff;--rad:12px;--sans:"Inter","Segoe UI",Arial,sans-serif;--serif:"Baskervville","Georgia","Times New Roman",serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--ground);font-family:var(--sans);line-height:1.45}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{touch-action:manipulation}button,a{cursor:pointer}a{color:inherit}button{border:0;background:none}h1,h2,h3,p,ul,ol{margin:0}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #127eb5;outline-offset:3px}button:disabled{cursor:default;opacity:.55}h1:focus,h2:focus{outline:none}.skip{position:fixed;top:-100px;left:12px;padding:10px;background:white;z-index:30}.skip:focus{top:6px}.ico{width:19px;height:19px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.layout{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:100vh}.rail{background:var(--nav);color:#f4f8f8;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;min-height:400px;padding:30px 14px 18px}.brand{font-size:25px;letter-spacing:-1.5px;line-height:1;font-weight:420;color:inherit;text-decoration:none}.brand b{font-weight:780}.railBrand{padding:3px 10px 29px;border-bottom:1px solid #36515a;margin-bottom:25px}.brandDot{display:inline-block;width:7px;height:7px;border-radius:1px;background:#f36b69;margin-left:3px}.rail nav{display:grid;gap:5px}.navlink{display:flex;align-items:center;gap:11px;min-height:45px;color:#d4dfe2;font-size:.94rem;border-radius:7px;text-decoration:none;padding:9px 12px;position:relative}.navlink:hover{background:#203d48}.navlink[aria-current=page]{background:#304c57;color:white;font-weight:650}.navlink[aria-current=page]:before{content:"";position:absolute;left:0;width:3px;height:20px;top:50%;transform:translateY(-50%);border-radius:2px;background:#ff8b80}.navNum{margin-left:auto;background:#38535c;min-width:24px;text-align:center;border-radius:5px;padding:1px 5px;color:white;font-size:.80rem}.railFoot{margin-top:auto;padding:18px 10px 0}.railFoot p{font-size:.82rem;color:#c8d9db}.uni{background:#fff;position:relative;width:122px;height:54px;overflow:hidden;border-radius:5px;margin:0 0 14px}.uni img{display:block;position:absolute;width:118px;max-width:none;top:-31px;left:2px}.sample{display:flex;align-items:center;gap:8px}.sample i{width:7px;height:7px;border-radius:50%;background:#9bd6ce}
+.content{min-width:0}.top{height:67px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,3.4vw,55px)}.crumb{color:var(--muted);display:flex;align-items:center;gap:9px;font-size:.91rem}.crumb .ico{width:13px}.rolelabel{font-size:.87rem;color:var(--muted);display:flex;align-items:center;gap:9px;font-weight:550}.selectwrap{display:inline-flex;position:relative;align-items:center}.selectwrap .ico{position:absolute;right:10px;width:14px;pointer-events:none}select{background:white;border:1px solid #bfcdd1;border-radius:7px;min-height:40px;padding:5px 29px 5px 10px;appearance:none}.top .roleSelect{font-weight:620;background:#f8fafa}.mobileBrand,.mobileNav{display:none}
+main{max-width:1580px;margin:auto;padding:clamp(23px,2.6vw,43px) clamp(18px,3.4vw,55px) 45px}.pageHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.pageHead h1{font-family:var(--serif);font-weight:500;letter-spacing:-.055em;font-size:clamp(2.25rem,4.1vw,3.8rem);line-height:1.12}.pageHead p,.sub{color:var(--muted);font-size:.96rem}.pageHead p{margin-top:8px}.btn,.linkBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.25;text-decoration:none;font-size:.93rem;font-weight:640;min-height:42px}.btn{padding:9px 15px;border-radius:7px;border:1px solid var(--line);background:white}.btn:hover{background:#f0f4f4}.primary{background:var(--red);color:white;border-color:var(--red)}.primary:hover{background:var(--red-d)}.linkBtn{color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:2px 1px}.linkBtn:hover{color:var(--ink)}.brief,.panel,.stat{border:1px solid var(--line);border-radius:var(--rad);background:var(--panel)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}.stat{padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:start}.stat .label{font-weight:650;font-size:.94rem}.stat .value{font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1.12;letter-spacing:-.05em}.stat .small{font-size:.84rem;color:var(--muted);align-self:end}.tile{width:36px;height:36px;background:#eaf0f0;color:#275461;display:grid;place-items:center;border-radius:9px;grid-column:2;grid-row:1/3}.tile.r{background:#fbe9eb;color:#93273b}.tile.o{background:#fff1da;color:#80551b}
+.cols{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(255px,.94fr);gap:18px;align-items:start}.stack{display:grid;gap:18px}.panel{overflow:hidden;min-width:0}.phead,.pad{padding:21px 21px}.phead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.panel h2,.brief h2{font-family:var(--serif);font-weight:500;font-size:1.54rem;letter-spacing:-.035em;line-height:1.17}.phead p{margin-top:5px;font-size:.87rem;color:var(--muted)}.table{width:100%;border-collapse:collapse;font-size:.92rem}.table th,.table td{text-align:left;padding:13px 11px;border-top:1px solid var(--line);vertical-align:middle}.table th:first-child,.table td:first-child{padding-left:21px}.table th:last-child,.table td:last-child{padding-right:20px}.table th{font-size:.78rem;font-weight:620;color:var(--muted);background:#f8fafa}.table tbody tr:hover{background:#fafbfb}.caseLink{font-weight:650;color:var(--ink);text-decoration:none;display:inline-block;line-height:1.35;padding:3px 0}.caseLink:hover{text-decoration:underline;text-underline-offset:3px}.ref{color:var(--muted);font-family:var(--mono);font-size:.77rem;display:block;margin-top:3px;overflow-wrap:anywhere}.badge{font-size:.8rem;line-height:1.4;font-weight:600;display:inline-flex;gap:5px;align-items:center;white-space:normal;padding:4px 8px;border-radius:5px;background:#edf1f3;color:#374d58}.badge.new{background:#fbe8ea;color:#90263a}.badge.active{background:#e6effb;color:#315787}.badge.wait{background:#fbefda;color:#795014}.badge.done{background:#e0f2ea;color:#266748}.service{font-size:.9rem;color:#3f505c}.tfoot{padding:9px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.83rem}.tchart{padding:0 21px 20px}.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;position:relative}.ring:before{position:absolute;content:"";inset:12px;background:white;border-radius:50%}.ring span{position:relative;text-align:center;display:grid;line-height:1.15;color:var(--muted);font-size:.78rem}.ring b{color:var(--ink);font-family:var(--serif);font-size:2.15rem;letter-spacing:-.06em;font-weight:500}.legend{list-style:none;display:grid;gap:7px;padding:0;font-size:.84rem;min-width:0}.legend li{display:flex;align-items:center;gap:7px}.legend i,.dot{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}.legend b{margin-left:auto;font-variant-numeric:tabular-nums}.chartBody{display:flex;align-items:center;justify-content:space-evenly;gap:12px;padding-top:0}.chartBody .legend{flex:1;max-width:170px}.serviceBars{list-style:none;display:grid;gap:13px;padding:0}.serviceBars li>div:first-child{display:flex;justify-content:space-between;align-items:center;font-size:.87rem;margin-bottom:5px}.track{height:6px;border-radius:5px;background:#e9eeee;overflow:hidden}.track span{display:block;height:100%;background:var(--teal);border-radius:5px}.empty{padding:22px;color:var(--muted)}.msg{color:var(--teal);font-size:.91rem}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:0 21px 18px}.filters label,form label{display:grid;gap:6px;font-weight:620;font-size:.91rem}.search{flex:1;min-width:145px}.field{display:flex;align-items:center;gap:7px;border:1px solid #bccbd0;border-radius:7px;padding:0 10px;background:white}.field .ico{color:var(--muted);width:17px}.field input{border:0;width:100%;min-width:0;padding:9px 1px;background:transparent}.field:focus-within{outline:2px solid #147fa7}.field input:focus-visible{outline:0}input,textarea{border:1px solid #bccbd0;border-radius:7px;background:white;padding:10px 12px}textarea{resize:vertical;width:100%;min-height:95px}.field input,form input,form select,form textarea{font-size:1rem}form .selectwrap select{width:100%}form .line{margin-bottom:17px}form .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}.hint{color:var(--muted);font-size:.88rem;font-weight:400}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.back{margin:-5px 0 9px}.brief{padding:22px 23px}.nextBox{padding:18px 20px;background:#e8f3f0;border-left:4px solid var(--teal);border-radius:8px;display:grid;gap:5px}.nextBox strong{font-size:.94rem;color:#185751}.nextBox p{line-height:1.5}.detailTitle{max-width:850px}.metadata{display:grid;gap:0;margin:0}.metadata div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}.metadata div:last-child{border:0}.metadata dt{color:var(--muted)}.metadata dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}.panel h3{font-size:1rem;line-height:1.4}.timeline{list-style:none;padding:0;display:grid;gap:0}.timeline li{position:relative;padding:0 0 15px 20px;border-left:1px solid #cfdbdf;margin-left:4px}.timeline li:before{content:"";height:8px;width:8px;position:absolute;top:6px;left:-5px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 3px white}.timeline li:last-child{border-color:transparent;padding-bottom:0}.timeline p{font-size:.94rem;overflow-wrap:anywhere}.time{font-size:.8rem;color:var(--muted);margin:3px 0 0}.recent{list-style:none;padding:0 21px 12px}.recent li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.recent li:first-child{border-top:0;padding-top:0}.recentIcon{width:32px;height:32px;flex:none;border-radius:50%;background:#edf3f2;display:grid;place-items:center;color:var(--teal)}.recentIcon .ico{width:16px}.recent li .caseLink{font-size:.94rem;padding:0}.recent .detail{font-size:.86rem;color:var(--muted)}.tasks{display:grid;gap:10px;padding:0;margin-top:14px;list-style:none}.tasks li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:9px;font-size:.91rem}.tasks em{font-style:normal;color:var(--muted)}.progress{width:100%;height:7px;border:0;accent-color:var(--teal);border-radius:6px;overflow:hidden;margin:8px 0;background:#e5ecec}.progress::-webkit-progress-bar{background:#e5ecec}.progress::-webkit-progress-value{background:var(--teal)}.progress::-moz-progress-bar{background:var(--teal)}.progressHdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.introCard{background:#163d46;color:white;border-radius:var(--rad);padding:clamp(22px,3.2vw,42px);position:relative;isolation:isolate;overflow:hidden}.introCard:after{content:"";position:absolute;width:215px;height:215px;border:1px solid #437079;border-radius:50%;box-shadow:0 0 0 21px #163d46,0 0 0 22px #3e6871,0 0 0 43px #163d46,0 0 0 44px #365f68;right:-125px;top:-105px;z-index:-1}.introCard h2{font-family:var(--serif);font-size:clamp(1.75rem,3.1vw,2.7rem);line-height:1.15;font-weight:500;letter-spacing:-.045em;margin-bottom:8px}.introCard p{color:#e2eceb;max-width:50ch}.introCard .btn{margin-top:20px;background:white;color:var(--ink);border:0}.formwrap{max-width:720px}.formwrap .panel{padding:24px}.formwrap .panel h2{margin:10px 0 18px}.stepLabel{font-size:.84rem;color:var(--muted);font-weight:600}.mobileNav .navlink{color:var(--nav)}.visuallyHidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}.mobileLabel{display:none}.spaced{margin-top:18px}.footnote{font-size:.84rem;color:var(--muted);margin-top:12px}
+@media(min-width:1550px){.layout{grid-template-columns:235px minmax(0,1fr)}.rail{padding:35px 18px}.table td{padding-top:16px;padding-bottom:16px}}
+@media(max-width:1090px){.layout{grid-template-columns:174px minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1.7fr) minmax(220px,.85fr)}.chartBody{flex-wrap:wrap}.ring{width:96px;height:96px}.rail{padding-left:10px;padding-right:10px}.phead,.pad{padding:17px}.stat{padding:14px}.table th,.table td{padding-left:8px;padding-right:8px}.table td:first-child,.table th:first-child{padding-left:14px}}
+@media(max-width:895px){.cols{grid-template-columns:1fr}.sideStack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chartBody{flex-wrap:nowrap}.ring{width:92px;height:92px}.layout{grid-template-columns:158px minmax(0,1fr)}.brand{font-size:22px}.navlink{font-size:.89rem}.pageHead h1{font-size:2.7rem}.stats{gap:9px}.stat .tile{display:none}}
+@media(max-width:680px){.layout{display:block}.rail,.crumb{display:none}.top{padding:0 16px;gap:8px;height:61px}.mobileBrand{display:flex;align-items:center;gap:7px}.mobileBrand button{padding:0;display:grid;place-items:center;width:36px;height:44px}.mobileBrand .brand{font-size:21px}.rolelabel>span:first-child{display:none}.rolelabel{gap:0}.rolelabel select{font-size:.88rem}.mobileNav{background:#fff;padding:8px 13px;border-bottom:1px solid var(--line);display:grid}.mobileNav .navlink[aria-current=page],.mobileNav .navlink:hover{background:#edf3f2;color:var(--ink)}.mobileNav .navNum{color:var(--ink);background:#dce9e8}.mobileNav small{color:var(--muted);padding:8px 12px}.pageHead{align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:16px}.pageHead h1{font-size:2.35rem}.pageHead .btn{min-height:40px}.pageHead p{font-size:.91rem}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.stat{padding:10px 9px;display:flex;flex-direction:column;gap:3px}.stat .label{font-size:.79rem}.stat .small{display:none}.stat .value{font-size:1.85rem}.panel,.stat,.brief,.introCard{border-radius:9px}.cols,.stack,.sideStack{gap:12px}.panel h2{font-size:1.4rem}.phead,.pad,.brief,.formwrap .panel{padding:16px}.phead{align-items:center}.sideStack{grid-template-columns:1fr}.table{display:block}.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.table tbody{display:block}.table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;border-top:1px solid var(--line);padding:12px 15px}.table tbody td,.table tbody td:first-child,.table tbody td:last-child{padding:0;border:0}.topicCell{grid-column:1;grid-row:1/3}.stateCell{grid-column:2;grid-row:1;text-align:right!important}.svcCell{grid-column:1;grid-row:3;font-size:.84rem;color:var(--muted);padding-top:4px!important}.mobileLabel{display:inline}.ref{font-size:.75rem}.badge{font-size:.74rem}.filters{margin:0 15px 15px;gap:8px}.filters .search{flex-basis:100%}.filters select,.filters .selectwrap{width:100%}.filters label{flex:1}.chartBody{justify-content:start;gap:22px}.chartBody .legend{max-width:none}.btn{min-height:44px}.tchart{padding:0 17px 18px}main{padding:20px 12px 72px}.tfooter{padding:10px 15px}.nextBox{padding:14px}.introCard{padding:22px 20px}.back{margin-bottom:5px}.formwrap{max-width:100%}.panel h2{overflow-wrap:anywhere}.caseLink{overflow-wrap:anywhere}.sampleMobile{display:block;color:var(--muted);font-size:.78rem;padding:16px 1px 0}}
+@media(min-width:681px){.sampleMobile{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.stat.tone-t{color:#fff;background:#185952;border-color:#185952}.stat.tone-t .small{color:#daeee9}.tone-t .tile{color:#e6f7ef;background:#316c63}.tone-r{background:#fbebee;border-color:#efd6dc}.tone-r .tile{background:#f3d4db}.tone-o{background:#faf0de;border-color:#eadbc1}.tone-o .tile{background:#f0dfbc}.stat .small{grid-column:1/-1}.rail{background:linear-gradient(165deg,#193b44 0%,#122d38 52%,#122934 100%)}.caseTop{margin-bottom:16px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}.caseTop .ico{width:16px}.receiptBanner{margin-bottom:15px;background:#e3f3ea;color:#165b49;border:1px solid #b6dacb;padding:12px 15px;border-radius:8px;display:flex;align-items:center;gap:8px;font-weight:630}.stageList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:5px;margin-top:12px}.stageList li{font-size:.82rem;color:#53636c;min-width:0}.stageList li:before{content:"";display:block;height:5px;background:#dee7e6;border-radius:4px;margin-bottom:7px}.stageList .reached:before{background:var(--teal)}.stageList [aria-current=step]{font-weight:700;color:#155f57}.studentAction .hint{margin:9px 0 0}.receiptHint{border-top:1px solid var(--line);margin-top:15px;padding-top:10px;font-size:.85rem;color:var(--muted)}.tone-r .value{color:#86263a}.tone-o .value{color:#755016}
+@media(max-width:680px){.pageHead .btn{font-size:.88rem}.stat.tone-t .small{display:none}.caseTop{gap:7px}.mobileNav .navlink{min-height:44px}.stageList li{font-size:.78rem}.roleSelect{min-height:42px}}
+#roleChevron{position:absolute;right:9px;display:flex;align-items:center;pointer-events:none}#roleChevron .ico{position:static}.railFoot .resetNote{color:#bdd1d2;font-size:.76rem;margin-top:5px}
+.workForm{display:grid;gap:12px;align-items:start}.workForm .btn{justify-self:start}.workForm textarea{min-height:96px}.compact{padding-top:0}.workForm label{width:100%}.compact hr{border:0;border-top:1px solid var(--line);margin:14px 0}.compact form{margin-top:12px}.eventName{font-size:.88rem}.eventName span{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:6px}.messageBody{white-space:pre-wrap;overflow-wrap:anywhere}.queueTable .rowAction{white-space:nowrap}.queueTable .ref{display:block}.queueTable .ownerCell{color:var(--muted)}.top select{max-width:min(52vw,330px)}.workForm [hidden]{display:none}.caseCols .timeline p{margin-top:6px}.workForm .btn.primary{min-width:120px}
+@media(max-width:680px){.queueTable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}.queueTable .topicCell{grid-column:1/-1;grid-row:1}.queueTable .ownerCell{grid-column:1;grid-row:2}.queueTable .stateCell{grid-column:2;grid-row:2}.queueTable .rowAction{grid-column:1/-1;grid-row:3;padding-top:0}.queueTable thead{display:none}.queueTable .rowAction a{min-height:40px}.top{padding:0 9px}.rolelabel select{font-size:.78rem;max-width:48vw}.caseCols{display:flex;flex-direction:column}.caseCols>.stack{width:100%}}
+/* Dashboard and case tracking */
+.railBrand{display:grid;justify-items:start;gap:13px;padding-bottom:21px;margin-bottom:16px}
+.railBrand .uni{margin:0}
+.headerTools{display:flex;align-items:center;gap:13px;min-width:0}
+.notifications{position:relative;flex:none}
+.notificationBell{display:grid;place-items:center;position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.notificationBell:hover,.notificationBell[aria-expanded=true]{background:#edf4f4}
+.notificationCount{position:absolute;top:-5px;right:-5px;min-width:20px;padding:1px 4px;border:2px solid #fff;border-radius:20px;background:var(--red);color:#fff;font-size:.68rem;font-weight:750}
+.notificationPanel{position:absolute;right:0;top:calc(100% + 9px);z-index:15;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px #15273424;overflow:hidden}
+.notificationHeading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--line)}
+.notificationHeading h2{font-size:1rem}
+.notificationHeading .linkBtn{font-size:.82rem}
+.notificationList{list-style:none;padding:0;max-height:min(60vh,385px);overflow:auto}
+.notificationList a{display:grid;gap:2px;padding:12px 15px;text-decoration:none;border-bottom:1px solid var(--line)}
+.notificationList a:hover{background:#eef5f4}
+.notificationList .unread{border-left:3px solid var(--teal);background:#f3f8f7;padding-left:12px}
+.notificationList small{color:var(--muted);overflow-wrap:anywhere}
+.notificationEmpty{padding:18px;color:var(--muted)}
+.dashboardCounts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.dashboardTile{min-width:0;display:grid;justify-items:start;align-content:start;gap:4px;padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;text-align:left}
+.dashboardTile:hover{border-color:#7f9e9a;background:#f3f8f7}
+.dashboardTile[aria-pressed=true]{background:#e8f3f0;border-color:#26776e;box-shadow:inset 0 0 0 1px #26776e}
+.dashboardTile strong{font-size:1.9rem;line-height:1.12;letter-spacing:-.05em}
+.dashboardTile span{font-size:.79rem;font-weight:675}
+.dashboardTile[data-stage=overdue] strong{color:#a52336}
+.dashboardQueue{margin-bottom:18px}
+.dashboardType{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-weight:650}
+#targetDateRow[hidden]{display:none}
+.workItems{list-style:none;padding:0;display:grid;gap:8px}
+.workItems li{padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.workItems p{font-size:.85rem;color:var(--muted)}
+.departmentTaskForm .btn{justify-self:start}
+.coordinationEntry{margin-top:14px}
+.sla-scheduled{background:#e9edf9;color:#365483}
+.caseNumber{display:inline-block;margin-bottom:7px;padding:4px 9px;border:1px solid #b9d3d0;border-radius:6px;background:#e5f2ef;color:#16564f;font-family:var(--mono);font-size:1rem;font-weight:750;letter-spacing:.02em}
+.table .caseNumber{margin:0 0 5px;font-size:.81rem;padding:2px 6px}
+.queueCategory{display:block;margin-top:4px;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.caseTop{align-items:center;flex-wrap:wrap}
+.caseTop .categoryTag,.categoryTag{display:inline-flex;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:.82rem;font-weight:650}
+.signalGroup{display:flex;flex-wrap:wrap;gap:5px}
+.table .caseLink{display:block}
+.signal{display:inline-flex;align-items:center;gap:5px;border-radius:5px;padding:4px 7px;font-size:.76rem;font-weight:700;white-space:normal}
+.signal::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:currentColor}
+.urgency-normal{color:#425762;background:#edf1f3}
+.urgency-low{color:#294c79;background:#eaf1fb}
+.urgency-high{color:#6c3b08;background:#fcf0db}
+.urgency-urgent,.sla-overdue,.sla-missed{color:#9a2033;background:#fbe9ed}
+.sla-dueSoon{color:#724607;background:#fff2d7}
+.sla-onTrack,.sla-met{color:#175a48;background:#e3f4eb}
+.slaCell small{display:block;margin-top:3px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.72rem}
+#waitingReason[hidden]{display:none}
+.brandStack{display:grid;gap:3px}
+@media(max-width:1050px){.dashboardCounts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ .top{height:74px;gap:6px}
+ .mobileBrand{gap:5px}
+ .mobileBrand .brand{font-size:18px}
+ .brandStack .uni{margin:0;width:86px;height:30px}
+ .brandStack .uni img{width:84px;top:-24px;left:1px}
+ .headerTools{gap:6px}
+ .notificationPanel{position:fixed;right:10px;top:72px}
+ .rolelabel select{font-size:.73rem;max-width:36vw;padding-left:6px;padding-right:23px}
+ .rolelabel .ico{right:6px}
+ .dashboardTile{padding:9px;gap:2px}
+ .dashboardTile strong{font-size:1.6rem}
+ .dashboardCounts{gap:6px;margin-bottom:14px}
+ .queueTable .signalCell{grid-column:1;grid-row:3}
+ .queueTable .slaCell{grid-column:2;grid-row:3;text-align:right}
+ .queueTable .rowAction{grid-row:4}
+ .studentTable .rowAction{grid-row:3}
+ .table.queueTable tbody tr{padding:12px 14px;gap:6px}
+}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="layout"><aside class="rail"><div class="railBrand"><div class="uni"><img id="universityLogo" src="data:image/png;base64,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" alt="HELP University"></div><a class="brand homeLink" href="#agent/overview" aria-label="HELPConnect home"><b>HELP</b>Connect<i class="brandDot"></i></a></div><nav id="railNav" aria-label="Workspace navigation"></nav><div class="railFoot"><p class="sample"><i></i> Synthetic preview</p><p class="resetNote">Reload to reset the sample cases.</p></div></aside>
+<div class="content"><header class="top"><div class="crumb" id="crumb"></div><div class="mobileBrand"><button type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav"></button><div class="brandStack"><div class="uni"><img id="mobileUniversityLogo" alt="HELP University"></div><a class="brand homeLink" href="#agent/overview" aria-label="HELPConnect home"><b>HELP</b>Connect<i class="brandDot"></i></a></div></div><div class="headerTools"><div class="notifications"><button type="button" class="notificationBell" id="notificationBell" aria-label="Notifications" aria-expanded="false" aria-controls="notificationPanel"></button><section class="notificationPanel" id="notificationPanel" aria-labelledby="notificationTitle" hidden></section></div><label class="rolelabel"><span>Preview as</span><span class="selectwrap"><select class="roleSelect" id="role" aria-label="Preview role"><option value="agent">OSC agent</option><option value="student">Student</option></select><span id="roleChevron"></span></span></label></div></header><nav id="mobileNav" class="mobileNav" aria-label="Mobile navigation" hidden></nav><main id="main" tabindex="-1"></main></div></div><div id="announce" role="status" aria-live="polite" class="visuallyHidden"></div>
+<script>/* Lucide icon paths.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+'use strict';
+const ICONS = {"bell":"<path d=\"M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9\"/><path d=\"M10 21a2 2 0 0 0 4 0\"/>","layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>", "menu": "<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>", "clock-3": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>", "archive": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>", "list-filter": "<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "calendar-days": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "messages-square": "<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "briefcase-business": "<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "building-2": "<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>"};
+const icon = (name) => '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+(ICONS[name]||'')+'</svg>';
+const esc = (s) => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (id) => document.getElementById(id);
+const statuses = {
+  new:{label:'New',color:'#b32e45'},active:{label:'In review',color:'#5377a5'},
+  wait:{label:'Waiting',color:'#b67c23'},done:{label:'Resolved',color:'#28776a'}
+};
+const directory = [
+ ['aina','Aina Rahman','osc','OSC'], ['daniel','Daniel Lee','osc','OSC'],
+ ['priya','Priya Nair','lead','IT Helpdesk'], ['ken','Ken Wong','lead','IT Helpdesk'],
+ ['farah','Farah Ismail','engineer','IT Helpdesk'], ['jason','Jason Lim','engineer','IT Helpdesk'],
+ ['mei','Mei Tan','student',''], ['arif','Arif Hassan','student',''], ['isha','Isha Rao','student',''],
+ ['wei','Wei Chen','student',''], ['sara','Sara Ali','student',''],
+ ['lina','Dr Lina Tan','lecturer','School of Psychology'], ['melissa','Melissa Goh','staff','Campus Operations'],
+ ['gita','Gita Rao','department','Facilities'], ['victor','Victor Tan','department','Timetabling'],
+ ['hafiz','Hafiz Rahman','department','Security'], ['janice','Janice Yap','department','Procurement'],
+ ['farah-fac','Farah Lim','lead','Facilities'], ['suresh','Suresh Raj','lead','Security'],
+ ['wendy','Wendy Wong','lead','Procurement'], ['loke','Loke Yee','lead','Timetabling'],
+ ['nora','Nora Aziz','admin',''], ['ben','Ben Yap','admin','']
+].map(([id,name,kind,team])=>({id,name,kind,team}));
+const groups = {osc:'OSC staff',lead:'IT helpdesk coordinators',engineer:'IT engineers',student:'Students',lecturer:'Lecturers',staff:'Campus staff',department:'Department assignees',admin:'System administrators'};
+const byId = id => directory.find(p=>p.id===id);
+let actor=byId('aina'), role='agent', view='overview', selected=0, query='', filter='all', menuOpen=false;
+let dashboardStage='all', dashboardType='all', notificationsOpen=false;
+const caseTypes={request:'Service request',incident:'Incident',planned:'Planned work'};
+const requesterKinds=['student','lecturer','staff'];
+const taskDepartments=['Facilities','IT Helpdesk','Timetabling','Security','Procurement','Finance','Registry'];
+const caseDepartments=['OSC',...new Set(directory.filter(p=>p.kind==='lead').map(p=>p.team))];
+const taskStatuses={pending:'Pending',working:'In progress',blocked:'Blocked',complete:'Complete'};
+const newDraft=()=>({type:'request',topic:'',service:'',issue:'',location:'',targetDate:''});
+const allowedTypes=()=>actor.kind==='student'?['request','incident']:Object.keys(caseTypes);
+let nextTask=301;
+const notificationReads=new Map();
+let tick=11*60+10, nextNumber=1049, receivedId=null, formStep=1;
+let draft=newDraft();
+let template='Hi {student}, we’ve received your request about {service}. Your reference is {reference}. The One Stop Centre will review it. You can see updates and reply here.';
+const labels={department:'Department work',overview:'Agent dashboard',queue:'Team queue',unassigned:'Unassigned',mine:'My work',activity:'Activity',home:'My overview',requests:'My requests',intake:'New case',case:'Case details',assign:'Assign request',reply:'Reply to requester',templates:'Acknowledgement template'};
+const requesterName=c=>byId(c.requester).name;
+const ownerName=c=>c.assignee?byId(c.assignee).name:'Unassigned';
+const renderTemplate=(text,c)=>text.replace(/\{(student|service|reference)\}/g,(_,k)=>({student:requesterName(c),service:c.service,reference:caseRef(c.id)})[k]);
+const recordEvent=(c,kind,text,internal=false,author=actor.name)=>{c.time=++tick;c.events.push({kind,text,internal,author,authorId:actor.id,time:tick})};
+function acknowledge(c) {
+ if (!c.events.some(e=>e.kind==='receipt')) c.events.push({kind:'receipt',text:renderTemplate(template,c),time:c.created,author:'HELPConnect'});
+}
+function canRead(c) {
+ if(requesterKinds.includes(actor.kind))return c.requester===actor.id;
+ if(actor.kind==='engineer')return c.team===actor.team && c.assignee===actor.id;
+ if(actor.kind==='osc')return c.team===actor.team||c.type==='planned';
+ if(actor.kind==='lead')return c.team===actor.team;
+ return false;
+}
+const canAssign=c=>canRead(c)&&['osc','lead'].includes(actor.kind)&&c.status!=='done';
+const canWrite=c=>canRead(c)&&c.status!=='done'&&(actor.kind==='lead'||c.assignee===actor.id);
+function assignCase(c,target) {
+ if(!canAssign(c))return false;
+ const person=byId(target);
+ if(!person||person.team!==c.team||!['osc','engineer','lead'].includes(person.kind)||c.assignee===target)return false;
+ c.assignee=target;
+ recordEvent(c,'assignment','Assigned to '+person.name+' in '+c.team+'.',true);
+ return true;
+}
+function transfer(c,team) {
+ if(!canAssign(c)||c.type==='planned'||!caseDepartments.includes(team)||team===c.team)return false;
+ c.team=team;c.assignee=null;
+ c.next=c.team+' will review your request and update you here.';
+ recordEvent(c,'transfer','Your request is now with '+c.team+'.');
+ return true;
+}
+const records=[
+  [1048,'Moodle access after payment','Moodle','new','mei','I paid my fees but still cannot access Moodle.','OSC will review your case and update you here.',659],
+  [1047,'Enrolment letter for internship','Student records','active','arif','I need an enrolment letter for my internship.','Registry is preparing the letter. OSC will post it here when ready.',647],
+  [1046,'Payment missing from my statement','Fees','active','mei','My bank transfer is missing from the fee statement.','Finance is matching the payment. You have nothing to do for now.',623],
+  [1045,'Event attendance confirmation','Student activities','wait','mei','Please confirm my attendance at the careers fair.','OSC is waiting for the event organiser to confirm attendance. You have nothing to do for now.',602],
+  [1044,'Moodle assignment upload','Moodle','new','isha','The assignment upload did not finish.','OSC will review your case and update you here.',580],
+  [1043,'Receipt for a fee payment','Fees','wait','wei','I need help matching a receipt to my student account.','We need the payment date from you. OSC will continue when you reply.',566],
+  [1042,'Transcript collection time','Student records','done','mei','When can I collect my transcript?','You can collect the transcript from Registry during office hours.',550],
+  [1041,'Attendance missing in Moodle','Moodle','new','sara','My attendance for a tutorial is missing.','OSC will review your case and update you here.',530],
+  [1040,'Projector unavailable in a tutorial room','Classroom AV','new','isha','The projector did not turn on.','OSC will review the classroom report.',645],
+  [1039,'Wi-Fi drops in the student lounge','Campus Wi-Fi','active','arif','The Wi-Fi disconnects several times each hour.','OSC is checking connectivity with IT.',652]
+];
+const taskSeed={
+  1047:[['Registry','Preparing letter','In progress']],
+  1046:[['OSC','Confirm payment reference','Complete'],['Finance','Reconcile the transfer','In progress'],['OSC','Update student','Pending']],
+  1045:[['OSC','Contact the organiser','Complete'],['Event organiser','Confirm attendance','Pending']],
+  1042:[['Registry','Confirm collection time','Complete'],['OSC','Notify student','Complete']]
+};
+const urgencies={low:'Low urgency',normal:'Normal urgency',high:'High urgency',urgent:'Urgent'};
+const serviceCategories={
+ Moodle:'Learning Platforms',Fees:'Fees and Payments','Student records':'Student Records',
+ 'Student activities':'Campus Experience','Classroom AV':'Classroom Facilities',
+ 'Campus Wi-Fi':'Internet Connectivity','Student portal':'Digital Services',
+ 'University email':'Digital Services','General support':'General Support','Campus renovation':'Campus Facilities'
+};
+const categories=[...new Set(Object.values(serviceCategories))].sort();
+const caseExamples={
+ 1048:['high',690],1047:['normal',755],1046:['high',655],1045:['low',735],
+ 1044:['normal',720],1043:['normal',690],1042:['normal',630],1041:['normal',650],
+ 1040:['urgent',680],1039:['high',730]
+};
+const cases=records.map(([id,subject,service,status,requester,issue,next,time])=>{
+ const team=id===1044?'IT Helpdesk':'OSC';
+ const assignee=id===1046?'aina':id===1045?'daniel':id===1047?'daniel':id===1042?'aina':id===1043?'daniel':null;
+ const [urgency,due]=caseExamples[id];
+ const waitingFor=id===1043?'student':id===1045?'department':null;
+ return {id,subject,service,type:[1044,1040,1039].includes(id)?'incident':'request',location:'',targetDate:'',category:serviceCategories[service],urgency,due,waitingFor,
+  resolvedAt:status==='done'?time:null,status,requester,issue,next,time,
+  created:status==='new'?time:time-3,team,assignee,tasks:taskSeed[id]||[],events:[]};
+});
+cases.push(
+ {id:1051,type:'planned',subject:'Lecture Room B3 renovation',requester:'melissa',service:'Campus renovation',
+  category:'Campus Facilities',location:'Block B · Lecture Room B3',targetDate:'2026-12-18',urgency:'normal',
+  issue:'Replace damaged flooring and refresh the teaching space during the semester break.',
+  next:'Facilities is confirming the work sequence. Timetabling will check room availability.',
+  team:'OSC',assignee:'aina',status:'active',created:640,time:662,due:null,resolvedAt:null,waitingFor:null,tasks:[],events:[],
+  coordination:[
+   {id:295,team:'Facilities',title:'Confirm renovation scope and site readiness',due:'2026-12-12',status:'working'},
+   {id:296,team:'Timetabling',title:'Confirm room closure window',due:'2026-12-12',status:'pending'},
+   {id:297,team:'Procurement',title:'Confirm contractor availability',due:'2026-12-14',status:'pending'}
+  ]},
+ {id:1052,type:'incident',subject:'Teaching display unavailable in A2',requester:'lina',service:'Classroom AV',
+  category:'Classroom Facilities',location:'Block A · Room A2',targetDate:'',urgency:'high',
+  issue:'The teaching display stopped responding during the morning lecture.',
+  next:'OSC will confirm the impact and coordinate technical support.',
+  team:'OSC',assignee:null,status:'new',created:665,time:665,due:725,resolvedAt:null,waitingFor:null,tasks:[],events:[]}
+);
+const services={'Access to an online service':['Moodle','Student portal','University email'],'Fees and payments':['Fees'],'Student records':['Student records'],'Student activities':['Student activities'],'Campus experience':['Student activities'],'Classroom facilities':['Classroom AV'],'Internet connectivity':['Campus Wi-Fi'],'Campus works':['Campus renovation'],'General support':['General support']};
+const caseRef=(id)=>'HC-'+id;
+const caseNumber=c=>'<span class="caseNumber" aria-label="Case reference '+caseRef(c.id)+'">'+caseRef(c.id)+'</span>';
+const caseStatus=c=>c.status==='wait'?(c.waitingFor==='department'?'Waiting for department':role==='requester'?'Waiting for you':'Waiting for requester'):statuses[c.status].label;
+const caseBadge=c=>'<span class="badge '+c.status+'">'+esc(caseStatus(c))+'</span>';
+const slaLabels={onTrack:'On track',dueSoon:'Due soon',overdue:'Overdue',met:'Met',missed:'Missed',scheduled:'Planned date'};
+function slaState(c) {
+ if(c.type==='planned')return 'scheduled';
+ if(c.resolvedAt!==null)return c.resolvedAt<=c.due?'met':'missed';
+ return tick>c.due?'overdue':c.due-tick<=30?'dueSoon':'onTrack';
+}
+const urgencyBadge=c=>'<span class="signal urgency-'+c.urgency+'">'+esc(urgencies[c.urgency])+'</span>';
+function slaBadge(c) {
+ const state=slaState(c);
+ return '<span class="signal sla-'+state+'"><span class="visuallyHidden">SLA </span>'+slaLabels[state]+'</span>';
+}
+const fmtTime=(n)=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const timeLabel=(n)=>'29 Nov · '+fmtTime(n);
+const origin=()=>({requester:'home',department:'department',admin:'templates',agent:'overview'})[role];
+const route=(r,v,id='')=>'#'+actor.id+'/'+v+(id?'/'+id:'');
+const list=()=>cases.filter(canRead).sort((a,b)=>b.time-a.time||b.id-a.id);
+const findCase=(id)=>list().find(c=>c.id===id);
+const recentEvents=()=>list().flatMap(c=>c.events.filter(e=>role==='agent'||!e.internal).map(e=>({...e,c}))).sort((a,b)=>b.time-a.time||b.c.id-a.c.id);
+const caseHref=(c)=>role==='department'?route(role,'department'):route(role,'case',c.id);
+const btn=(href,title,cls='',ico='')=>'<a class="btn '+cls+'" href="'+href+'">'+(ico?icon(ico):'')+esc(title)+'</a>';
+const textLink=(href,title)=>'<a class="linkBtn" href="'+href+'">'+esc(title)+'</a>';
+const pageHead=(title,sub='',action='',reference='')=>'<div class="pageHead"><div>'+reference+'<h1 id="pageTitle" tabindex="-1">'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+action+'</div>';
+const block=(title,sub,body)=>'<section class="panel"><div class="phead"><div><h2>'+esc(title)+'</h2>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div></div>'+body+'</section>';
+const say=(txt)=>{$('announce').textContent='';setTimeout(()=>{$('announce').textContent=txt},15)};
+const fieldSelect=(id,opts,current)=>'<span class="selectwrap"><select id="'+id+'" name="'+id+'">'+opts.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===current?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'+icon('chevron-down')+'</span>';
+
+for(const c of cases){acknowledge(c);if(c.status!=='new')c.events.push({time:c.time,kind:'update',author:ownerName(c),text:c.next})}
+const stages=[
+ ['all','All open',c=>c.status!=='done'],
+ ['new','New',c=>c.status==='new'],
+ ['active','In review',c=>c.status==='active'],
+ ['student','Waiting for requester',c=>c.status==='wait'&&c.waitingFor==='student'],
+ ['department','Waiting for department',c=>c.status==='wait'&&c.waitingFor==='department'],
+ ['overdue','SLA overdue',c=>slaState(c)==='overdue']
+];
+function dashboardQueue() {
+ const [,name,matches]=stages.find(([key])=>key===dashboardStage);
+ const rows=dashboardCases().filter(matches).sort((a,b)=>(a.due??Infinity)-(b.due??Infinity)||a.id-b.id);
+ return block(name,rows.length+' '+(rows.length===1?'case':'cases')+' · earliest resolution deadline first',table(rows,name));
+}
+const dashboardCases=()=>list().filter(c=>dashboardType==='all'||c.type===dashboardType);
+function dashboardCounts() {
+ const data=dashboardCases();
+ return '<div class="dashboardCounts" role="group" aria-label="Filter cases by stage">'+stages.map(([key,name,matches])=>
+  '<button type="button" class="dashboardTile" data-stage="'+key+'" aria-controls="dashboardQueue" aria-pressed="'+(dashboardStage===key)+'"><strong>'+data.filter(matches).length+'</strong><span>'+esc(name)+'</span></button>'
+ ).join('')+'</div>';
+}
+function breakdown(){
+ const data=list(), total=data.length;let pos=0;
+ const groups=Object.entries(statuses).map(([k,v])=>{const count=data.filter(c=>c.status===k).length;const a=pos;pos+=total?count/total*100:0;return {...v,count,start:a,end:pos}});
+ const ring=total?'conic-gradient('+groups.map(g=>g.color+' '+g.start+'% '+g.end+'%').join(',')+')':'#e7eded';
+ return block('Case status','Your workspace','<div class="tchart chartBody"><div class="ring" aria-hidden="true" style="background:'+ring+'"><span><b>'+total+'</b>cases</span></div><ul class="legend" aria-label="Case counts by status">'+groups.map(g=>'<li><i style="background:'+g.color+'"></i>'+esc(g.label)+'<b>'+g.count+'</b></li>').join('')+'</ul></div>');
+}
+function serviceChart(){
+ const data=list();const tally={}; data.forEach(c=>{tally[c.service]=(tally[c.service]||0)+1});
+ const colours=['#176b65','#5377a5','#b45256','#af791e','#636086'];
+ const items=Object.entries(tally).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const max=Math.max(1,...Object.values(tally));
+ return block('Requests by service','Case count in this workspace','<div class="tchart"><ul class="serviceBars">'+items.map(([s,n],i)=>'<li><div><span>'+esc(s)+'</span><strong>'+n+'</strong></div><div class="track" aria-hidden="true"><span style="width:'+(n/max*100)+'%;background:'+colours[i%colours.length]+'"></span></div></li>').join('')+'</ul></div>');
+}
+function recents(limit){
+ const events=recentEvents().slice(0,limit);
+ return block('Recent activity','Latest first','<ul class="recent">'+events.map(e=>'<li><span class="recentIcon">'+icon(e.kind==='intake'?'inbox':'messages-square')+'</span><div><a class="caseLink" href="'+caseHref(e.c)+'">'+esc(e.c.subject)+'</a><p class="detail">'+esc(e.text)+'</p><p class="time">'+timeLabel(e.time)+' · '+caseRef(e.c.id)+'</p></div></li>').join('')+'</ul>');
+}
+function miniQueue(){
+ const rows=list().slice(0,5),all=list().length;
+ return block(role==='agent'?'Case queue':'My requests',role==='agent'?'General cases, most recently updated first':'Your most recently updated cases',
+ table(rows,'Recent cases')+'<div class="tfoot"><span>'+rows.length+' of '+all+' cases</span>'+textLink(route(role,role==='agent'?(actor.kind==='engineer'?'mine':'queue'):'requests'),role==='agent'?'View full queue':'View all requests')+'</div>');
+}
+function overview(){
+ return pageHead(actor.team+' agent dashboard','Open cases with sample SLA deadlines and planned work dates.')+
+  '<div class="dashboardType"><label for="dashboardType">Case type</label>'+fieldSelect('dashboardType',[['all','All case types'],...Object.entries(caseTypes)],dashboardType)+'</div>'+
+  '<div id="dashboardCounts">'+dashboardCounts()+'</div><div id="dashboardQueue" class="dashboardQueue">'+dashboardQueue()+'</div>'+
+  '<div class="cols"><div class="stack">'+recents(3)+'</div><div class="stack sideStack">'+breakdown()+serviceChart()+'</div></div>';
+}
+function home(){
+ const c=list()[0];
+ return pageHead('My support','Your requests with the One Stop Centre.')+
+ '<div class="cols"><div class="stack"><section class="introCard"><h2>How can we help?</h2><p>Tell us what you need. You can track the reply and your next step here.</p>'+btn(route('requester','intake'),'New case','','plus')+'</section>'+miniQueue()+'</div><div class="stack">'+(c?block('Latest request',caseRef(c.id),'<div class="pad" style="padding-top:0">'+caseBadge(c)+'<p class="spaced">'+esc(c.next)+'</p>'+textLink(caseHref(c),'Open case')+'</div>'):'')+recents(2)+'</div></div>';
+}
+function meta(entries){return '<dl class="metadata">'+entries.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>'}
+function tasks(c){
+ if(!c.tasks.length)return '';
+ const n=c.tasks.filter(x=>x[2]==='Complete').length;
+ return block('Department work','Tasks attached to this case','<div class="pad" style="padding-top:0"><div class="progressHdr"><span>Tasks complete</span><b>'+n+' / '+c.tasks.length+'</b></div><progress class="progress" value="'+n+'" max="'+c.tasks.length+'" aria-label="Department tasks complete">'+n+' of '+c.tasks.length+'</progress><ul class="tasks">'+c.tasks.map(([team,text,status])=>'<li><span><strong>'+esc(team)+'</strong><br>'+esc(text)+'</span><em>'+esc(status)+'</em></li>').join('')+'</ul></div>');
+}
+function nav(){
+ const staff=role==='agent', requester=role==='requester';
+ const items=staff?[
+  ['overview','layout-dashboard','Agent dashboard'], ...(actor.kind!=='engineer'?[['unassigned','inbox','Unassigned']]:[]),
+  ['mine','briefcase-business','My work'], ...(actor.kind!=='engineer'?[['queue','users','Team queue']]:[]),
+  ['activity','activity','Activity']
+ ]:requester?[['home','layout-dashboard','My overview'],['requests','file-text','My cases'],['intake','plus','New case']]:role==='department'?[['department','briefcase-business','Department work']]:[['templates','messages-square','Acknowledgements']];
+ const links=items.map(([v,ic,t])=>'<a class="navlink" '+(view===v?'aria-current="page"':'')+' href="'+route(role,v)+'">'+icon(ic)+esc(t)+(v==='unassigned'||v==='mine'?'<span class="navNum">'+queueList(v).length+'</span>':'')+'</a>').join('');
+ $('railNav').innerHTML=links;$('mobileNav').innerHTML=links+'<small>Synthetic workspace</small>';
+ $('menuToggle').innerHTML=icon(menuOpen?'x':'menu');$('menuToggle').setAttribute('aria-expanded',String(menuOpen));
+ $('menuToggle').setAttribute('aria-label',menuOpen?'Close navigation':'Open navigation');$('mobileNav').hidden=!menuOpen;
+ $('role').value=actor.id;$('roleChevron').innerHTML=icon('chevron-down');
+ document.querySelectorAll('.homeLink').forEach(a=>a.href=route(role,origin()));
+ $('crumb').innerHTML=icon(requester?'graduation-cap':'building-2')+'<span>'+esc(actor.team||(requester?'Campus services':'Administration'))+'</span>'+icon('chevron-right')+'<strong>'+esc(labels[view])+'</strong>';
+}
+function queueList(mode) {
+ return list().filter(c=>mode==='unassigned'?(!c.assignee&&c.status!=='done'):mode==='mine'?(c.assignee===actor.id&&c.status!=='done'):true);
+}
+function table(rows,label){
+ if(!rows.length)return '<p class="empty">No requests in this view.</p>';
+ const agent=role==='agent';
+ return '<table class="table queueTable '+(agent?'agentTable':'studentTable')+'"><caption class="visuallyHidden">'+esc(label)+'</caption><thead><tr><th>Case</th>'+
+  (agent?'<th>Assigned to</th>':'')+'<th>Status</th>'+(agent?'<th>Urgency</th><th>SLA / target</th>':'')+
+  '<th><span class="visuallyHidden">Actions</span></th></tr></thead><tbody>'+rows.map(c=>{
+   let action=textLink(caseHref(c),'Open');
+   if(canWrite(c))action=textLink(route(role,'reply',c.id),'Reply to requester');
+   else if(canAssign(c)&&!c.assignee)action=textLink(route(role,'assign',c.id),'Assign');
+   return '<tr><td class="topicCell">'+caseNumber(c)+'<a class="caseLink" href="'+caseHref(c)+'">'+esc(c.subject)+'</a><span class="queueCategory">'+esc(caseTypes[c.type])+' · '+esc(c.category)+'</span></td>'+
+    (agent?'<td class="ownerCell"><span class="mobileLabel">Assignee · </span>'+esc(ownerName(c))+'</td>':'')+'<td class="stateCell">'+caseBadge(c)+'</td>'+
+    (agent?'<td class="signalCell">'+urgencyBadge(c)+'</td><td class="slaCell">'+slaBadge(c)+'<small>'+esc(c.type==='planned'?(c.targetDate||'To be agreed'):'Due '+fmtTime(c.due))+'</small></td>':'')+
+    '<td class="rowAction">'+action+'</td></tr>';
+  }).join('')+'</tbody></table>';
+}
+function queue(){
+ const title={queue:actor.team+' team queue',unassigned:'Unassigned requests',mine:'My work',requests:'My requests'}[view];
+ const description={queue:'All requests held by '+actor.team+'.',unassigned:'Requests received by '+actor.team+' that still need a named person.',mine:'Open requests assigned to '+actor.name+'.',requests:'Open a receipt, read a reply or add information.'}[view];
+ const myCase=view==='unassigned'?queueList('mine').find(canWrite):null;
+ const shortcut=myCase?btn(route(role,'reply',myCase.id),'Reply to requester · '+caseRef(myCase.id),'primary','send'):'';
+ return pageHead(title,description,role==='requester'?btn(route(role,'intake'),'New case','primary','plus'):shortcut)+
+ '<section class="panel"><div class="phead"><div><h2>'+esc(role==='agent'?actor.team:'Your cases')+'</h2></div></div><div class="filters"><label class="search">Find a request<span class="field">'+icon('search')+'<input id="find" type="search" placeholder="Search by topic, name or reference" value="'+esc(query)+'"></span></label><label>Status'+fieldSelect('statusFilter',[['all','All statuses'],...Object.entries(statuses).map(([k,v])=>[k,v.label])],filter)+'</label></div><div id="queueRows"></div></section>';
+}
+function filterRows(announce=false){
+ const q=query.trim().toLowerCase();
+ const rows=queueList(view).filter(c=>(filter==='all'||c.status===filter)&&(!q||[c.subject,c.service,c.category,c.location,caseTypes[c.type],caseRef(c.id),requesterName(c),ownerName(c)].some(v=>v.toLowerCase().includes(q))));
+ $('queueRows').innerHTML=table(rows,labels[view])+'<div class="tfoot">'+rows.length+' matching '+(rows.length===1?'request':'requests')+'</div>';
+ if(announce)say(rows.length+' matching requests');
+}
+function assignment(c){
+ const people=directory.filter(p=>p.team===c.team&&['osc','engineer','lead'].includes(p.kind));
+ return block('Assignment',c.team+' owns this case.', '<div class="pad compact">'+meta([['Assigned to',ownerName(c)]])+(canAssign(c)?'<form id="assignForm" class="workForm"><label>Assign to'+fieldSelect('assignee',[['','Choose a colleague'],...people.map(p=>[p.id,p.name])],c.assignee||'')+'</label><button class="btn" type="submit">Save assignment</button></form>'+(c.assignee!==actor.id?'<button class="linkBtn" id="claim" type="button">Assign to me</button>':'')+(c.type==='planned'?'':'<hr><form id="transferForm" class="workForm"><label for="transferTeam">Transfer to department</label>'+
+ fieldSelect('transferTeam',[['','Choose a department'],...caseDepartments.filter(team=>team!==c.team).map(team=>[team,team])],'')+
+ '<button type="submit" class="btn">'+icon('building-2')+'Transfer case</button></form>'):'')+'</div>');
+}
+function workForDepartment(){
+ return cases.flatMap(c=>(c.coordination||[]).filter(task=>task.team===actor.team)
+  .map(task=>({c,task}))).sort((a,b)=>a.task.due.localeCompare(b.task.due)||a.task.id-b.task.id);
+}
+function departmentWork(){
+ const items=workForDepartment();
+ return pageHead(actor.team+' work queue','Tasks assigned to your department.')+'<div class="stack">'+
+ (items.length?items.map(({c,task})=>block(task.title,caseRef(c.id)+' · '+task.due,
+  '<div class="pad compact">'+meta([['Department',task.team],['Campus location',c.location||'Confirm with the case coordinator'],['Task status',taskStatuses[task.status]]])+
+  (task.status==='complete'?'<p class="spaced" role="status">Task completed</p>':'')+
+  (c.status==='done'?'':'<form data-task="'+task.id+'" class="workForm departmentTaskForm"><label for="task-status-'+task.id+'">Status for '+esc(task.title)+'</label>'+
+   fieldSelect('task-status-'+task.id,Object.entries(taskStatuses),task.status)+'<button class="btn" type="submit">Save task update</button></form>')+'</div>')
+ ).join(''):'<p class="empty">No department tasks assigned.</p>')+'</div>';
+}
+function coordination(c){
+ const items=c.coordination||[];
+ const editable=canAssign(c)||canWrite(c);
+ if(!items.length&&!editable)return '';
+ const complete=items.filter(task=>task.status==='complete').length;
+ const title=c.type==='planned'?'Campus work coordination':'Department tasks';
+ return block(title,items.length?complete+' of '+items.length+' tasks complete':'',
+  '<div class="pad compact">'+(items.length?'<ul class="workItems">'+items.map(task=>
+   '<li data-task-title="'+esc(task.title)+'"><strong>'+esc(task.title)+'</strong><p>'+esc(task.team)+' · Due '+esc(task.due)+' · '+esc(taskStatuses[task.status])+'</p></li>').join('')+'</ul>':
+   '<p>No department tasks yet.</p>')+
+  (editable?'<form id="coordinationForm" class="workForm coordinationEntry"><label for="taskTeam">Task department</label>'+
+   fieldSelect('taskTeam',[['','Choose a department'],...taskDepartments.map(team=>[team,team])],'')+
+   '<label for="taskTitle">Task title</label><input id="taskTitle" name="taskTitle" maxlength="120" required>'+
+   '<label for="taskDue">Task due date</label><input id="taskDue" name="taskDue" type="date" required>'+
+   '<button class="btn" type="submit">Add department task</button></form>':'')+'</div>');
+}
+function classification(c) {
+ if(!canWrite(c)&&!canAssign(c))return '';
+ return block('Classification','','<form id="classificationForm" class="pad compact workForm">'+
+  '<div><label for="category">Category</label>'+fieldSelect('category',categories.map(name=>[name,name]),c.category)+'</div>'+
+  '<div><label for="urgency">Urgency</label>'+fieldSelect('urgency',Object.entries(urgencies),c.urgency)+'</div>'+
+  '<button class="btn" type="submit">Save classification</button></form>');
+}
+function detail(c){
+ if(!c)return pageHead('Case unavailable','Choose a request from your workspace.',btn(route(role,origin()),'Return to workspace'));
+ const staff=role==='agent';
+ if(view==='assign'&&canAssign(c))return '<div class="back">'+textLink(route(role,'unassigned'),'Back to unassigned requests')+'</div>'+pageHead('Assign request',c.subject,'',caseNumber(c))+'<div class="cols"><div class="stack">'+assignment(c)+'</div>'+block('Case details from requester',requesterName(c),'<p class="pad compact messageBody">'+esc(c.issue)+'</p>')+'</div>';
+ const messages=c.events.filter(e=>staff||!e.internal).slice().reverse();
+ const timeline=block('Conversation and history','Latest first','<div class="pad compact"><ol class="timeline">'+messages.map(e=>'<li><h3 class="eventName">'+esc(e.author||'OSC')+' <span>'+esc(({note:'Staff only',assignment:'Staff only',receipt:'Automatic acknowledgement',update:'Requester-visible reply',student:'Requester reply',transfer:'Team transfer',status:'Status update',classification:'Staff only',coordination:'Department work'})[e.kind]||'Update')+'</span></h3><p class="messageBody">'+esc(e.text)+'</p><div class="time">'+timeLabel(e.time)+'</div></li>').join('')+'</ol></div>');
+ const write=staff&&canWrite(c);
+ const composer=write||(!staff&&c.status!=='done')?block(staff?'Reply to requester':'Reply to the support team',staff?'Recipient · '+requesterName(c):'Your message goes to '+c.team+'.','<form id="replyForm" class="pad workForm compact">'+(staff?'<label>Visibility'+fieldSelect('visibility',[['public','Reply to requester'],['private','Internal note · staff only']],'public')+'</label>':'')+'<label>Message<textarea id="replyText" name="message" maxlength="1500" required placeholder="Write your reply…"></textarea></label>'+(staff?'<label id="nextLabel">Next action for the requester (optional)<input name="next" maxlength="180"></label>':'')+'<button type="submit" id="sendReply" class="btn primary">'+icon('send')+'Send reply</button></form>'):'';
+ const writerHint=staff&&!write&&c.status!=='done'?'<div class="nextBox"><strong>Ready to respond?</strong><p>Assign the request to yourself or a colleague to open the reply composer.</p></div>':'';
+ const statusForm=write?block('Update status','','<form id="stateForm" class="pad workForm compact"><label>Case status'+fieldSelect('newStatus',Object.entries(statuses).filter(([k])=>k!=='new'||c.status==='new').map(([k,v])=>[k,v.label]),c.status)+'</label><label id="waitingReason"'+(c.status==='wait'?'':' hidden')+'>Who are we waiting for?'+fieldSelect('waitingFor',[['student','Student'],['department','Department or third party']],c.waitingFor||'student')+'</label><label>Update for the requester<textarea required name="reason" maxlength="500"></textarea></label><button class="btn" type="submit">Save status update</button></form>'):'';
+ const caseSummary=block('Case summary','','<div class="pad compact">'+meta([['Requester',requesterName(c)],['Affected service',c.service],...(c.location?[['Campus location',c.location]]:[]),['Responsible team',c.team],['Assigned to',ownerName(c)],['Received',timeLabel(c.created)],...(c.type==='planned'?[['Target date',c.targetDate||'To be agreed']]:staff?[['Resolution due',timeLabel(c.due)]]:[])])+'</div>');
+ return (receivedId===c.id&&!staff?'<div class="receiptBanner">'+icon('circle-check')+'Request received · '+caseRef(c.id)+'</div>':'')+'<div class="back">'+textLink(route(role,origin()),'Back to workspace')+'</div>'+pageHead(c.subject,c.service,write&&view!=='reply'?btn(route(role,'reply',c.id),'Reply to requester','primary','send'):'',caseNumber(c))+
+ '<div class="caseTop">'+caseBadge(c)+'<span class="categoryTag">'+esc(caseTypes[c.type])+'</span><span class="categoryTag">'+esc(c.category)+'</span>'+(staff?'<span class="signalGroup">'+urgencyBadge(c)+slaBadge(c)+'</span>':'')+'<span>'+esc(c.team)+' · '+esc(ownerName(c))+'</span></div><div class="cols caseCols"><div class="stack">'+(view==='reply'?composer:'')+block('Case details from requester',requesterName(c),'<p class="pad compact messageBody">'+esc(c.issue)+'</p>')+'<div class="nextBox"><strong>Next action</strong><p>'+esc(c.next)+'</p></div>'+(view==='reply'?'':composer)+writerHint+timeline+'</div><div class="stack">'+(staff?assignment(c)+classification(c)+coordination(c)+tasks(c):'')+caseSummary+statusForm+'</div></div>';
+}
+function templates(){
+ const example=cases[0];
+ return pageHead('Acknowledgement template','Every accepted request gets a receipt in its conversation.')+
+ '<div class="cols"><div class="stack">'+block('First receipt','Applies to future requests in this preview.','<form id="templateForm" class="pad compact workForm"><label>Message template<textarea id="templateText" name="template" required maxlength="700">'+esc(template)+'</textarea></label><p class="hint">Include {reference}. You can also use {student} and {service}.</p><button class="btn primary" type="submit">Save template</button></form>')+'</div>'+block('Student preview','Example acknowledgement','<p id="templatePreview" class="pad compact messageBody">'+esc(renderTemplate(template,example))+'</p>')+'</div>';
+}
+function serviceInput(){
+ const opts=services[draft.topic]||[];
+ return opts.length>1?'<label class="line">Which service?'+fieldSelect('service',[['','Choose a service'],...opts.map(v=>[v,v])],draft.service)+'</label>':'';
+}
+function intake(){
+ const review=formStep===2;
+ return pageHead('New case','The One Stop Centre coordinates requests, incidents and planned campus work.')+
+ '<div class="formwrap"><section class="panel"><div class="stepLabel">Step '+formStep+' of 2 · '+(review?'Review':'Case details')+'</div><progress class="progress" value="'+formStep+'" max="2" aria-label="Intake step">'+formStep+' of 2</progress><h2>'+(review?'Review your case':'What do you need help with?')+'</h2>'+
+ (review?'<form id="submitRequest">'+meta([['Requester',actor.name],['Case type',caseTypes[draft.type]],['Topic',draft.topic],['Affected service',draft.service],...(draft.location?[['Campus location',draft.location]]:[]),...(draft.targetDate?[['Target date',draft.targetDate]]:[])])+
+ '<h3 class="spaced">Your description</h3><p class="spaced messageBody">'+esc(draft.issue)+'</p><div class="actions spaced"><button type="button" class="btn" id="editDraft">Edit details</button><button class="btn primary" type="submit">'+icon('send')+'Submit case</button></div></form>':
+ '<form id="detailsForm"><label class="line" for="caseType">Case type</label>'+fieldSelect('caseType',allowedTypes().map(key=>[key,caseTypes[key]]),draft.type)+
+ '<label class="line">Topic'+fieldSelect('topic',[['','Choose a topic'],...Object.keys(services).map(v=>[v,v])],draft.topic)+'</label><div id="serviceField">'+serviceInput()+'</div>'+
+ '<label class="line">Campus location<input name="location" maxlength="120" value="'+esc(draft.location)+'"'+(draft.type==='planned'?' required':'')+' placeholder="Building or room"></label>'+
+ '<label class="line" id="targetDateRow"'+(draft.type==='planned'?'':' hidden')+'>Target date<input type="date" name="targetDate" value="'+esc(draft.targetDate)+'"'+(draft.type==='planned'?' required':'')+'></label>'+
+ '<label class="line">Describe the issue<textarea name="issue" maxlength="1000" required placeholder="Describe what happened or what work needs to be done.">'+esc(draft.issue)+'</textarea></label>'+
+ '<div class="actions"><span class="hint">Signed in as '+esc(actor.name)+'</span><button class="btn primary" type="submit">Review case</button></div></form>')+'</section></div>';
+}
+function parse(){
+ const [,v,id]=location.hash.slice(1).split('/');
+ const allowed=role==='requester'?['home','requests','intake','case']:role==='admin'?['templates']:role==='department'?['department']:['overview','activity','case','reply','assign','mine',...(actor.kind==='engineer'?[]:['queue','unassigned'])];
+ const newView=allowed.includes(v)?v:origin();
+ if(view!==newView){query='';filter='all'}
+ view=newView;selected=Number(id)||0;
+}
+function render(focus=true){
+ parse();menuOpen=false;notificationsOpen=false;nav();
+ const body=view==='department'?departmentWork():view==='overview'?overview():view==='home'?home():['case','reply','assign'].includes(view)?detail(findCase(selected)):view==='intake'?intake():view==='templates'?templates():view==='activity'?pageHead('Activity',actor.team)+recents(40):queue();
+ $('main').innerHTML=body+'<p class="sampleMobile">Synthetic preview · reload resets the sample cases</p>';
+ const current=findCase(selected);
+ document.title=(current?caseRef(current.id)+' · '+current.subject:labels[view])+' | HELPConnect';
+ renderNotifications();
+ if($('queueRows'))filterRows();
+ if(focus){(view==='reply'&&$('replyText')?$('replyText'):$('pageTitle'))?.focus({preventScroll:true});window.scrollTo(0,0)}
+ if($('topic'))$('topic').required=true;if($('service'))$('service').required=true;
+}
+function go(href){if(location.hash!==href)location.hash=href;render()}
+function refresh(message){render(false);say(message)}
+function invalid(field,message){field.setCustomValidity(message);field.reportValidity();field.setCustomValidity('')}
+function notificationsForActor() {
+ if(role==='department')return workForDepartment().filter(({task})=>task.status!=='complete')
+  .map(({c,task})=>({case:c,key:'department-'+task.id,time:c.time,title:'Task for '+actor.team+': '+task.title,subject:'Department work'}));
+ return list().flatMap(c=>{
+  if(role==='requester'){
+   return c.events.filter(e=>!e.internal&&e.authorId!==actor.id&&['receipt','update','transfer','status'].includes(e.kind))
+    .map(e=>({case:c,key:c.id+'-'+e.kind+'-'+e.time,time:e.time,title:e.kind==='receipt'?'Request received':'Update from campus services'}));
+  }
+  if(role!=='agent'||c.status==='done')return [];
+  const items=[];
+  if(!c.assignee&&c.status==='new')items.push({case:c,key:c.id+'-new-'+c.created,time:c.created,title:'New case awaiting assignment'});
+  if(c.assignee===actor.id){
+   const assigned=c.events.findLast(e=>e.kind==='assignment');
+   if(assigned)items.push({case:c,key:c.id+'-assigned-'+assigned.time,time:assigned.time,title:'Assigned to you'});
+   for(const e of c.events.filter(e=>e.kind==='student')){
+    items.push({case:c,key:c.id+'-reply-'+e.time,time:e.time,title:'Requester replied'});
+   }
+  }
+  return items;
+ }).sort((a,b)=>b.time-a.time||b.case.id-a.case.id);
+}
+function renderNotifications() {
+ const items=notificationsForActor();
+ const read=notificationReads.get(actor.id)||new Set();
+ const unread=items.filter(item=>!read.has(item.key)).length;
+ const bell=$('notificationBell');
+ const panel=$('notificationPanel');
+ bell.innerHTML=icon('bell')+(unread?'<span class="notificationCount" aria-hidden="true">'+unread+'</span>':'');
+ bell.setAttribute('aria-label',unread?'Notifications, '+unread+' unread':'Notifications');
+ bell.setAttribute('aria-expanded',String(notificationsOpen));
+ panel.hidden=!notificationsOpen;
+ if(!notificationsOpen)return;
+ panel.innerHTML='<div class="notificationHeading"><h2 id="notificationTitle">Notifications</h2>'+
+  (unread?'<button type="button" class="linkBtn" id="markNotificationsRead">Mark all as read</button>':'')+
+  '</div>'+(items.length?'<ul class="notificationList">'+items.map(item=>
+   '<li><a href="'+caseHref(item.case)+'" data-notification="'+item.key+'" class="'+(read.has(item.key)?'':'unread')+'"><strong>'+
+   (read.has(item.key)?'':'<span class="visuallyHidden">Unread. </span>')+esc(item.title)+'</strong><small>'+
+   caseRef(item.case.id)+' · '+esc(item.subject||item.case.subject)+'</small></a></li>').join('')+'</ul>':
+   '<p class="notificationEmpty">No notifications for this account.</p>');
+}
+function markNotificationsRead(keys) {
+ const read=notificationReads.get(actor.id)||new Set();
+ keys.forEach(key=>read.add(key));
+ notificationReads.set(actor.id,read);
+}
+function closeNotifications() {
+ notificationsOpen=false;
+ renderNotifications();
+}
+$('mobileUniversityLogo').src=$('universityLogo').src;
+$('notificationBell').addEventListener('click',()=>{
+ notificationsOpen=!notificationsOpen;
+ renderNotifications();
+});
+$('notificationPanel').addEventListener('click',e=>{
+ if(e.target.closest('#markNotificationsRead')){
+  markNotificationsRead(notificationsForActor().map(item=>item.key));
+  renderNotifications();
+  $('notificationBell').focus();
+  say('Notifications marked as read.');
+  return;
+ }
+ const link=e.target.closest('[data-notification]');
+ if(link){
+  markNotificationsRead([link.dataset.notification]);
+  closeNotifications();
+  if(location.hash===link.hash)$('pageTitle')?.focus();
+ }
+});
+document.addEventListener('pointerdown',e=>{
+ if(notificationsOpen&&!e.target.closest('.notifications'))closeNotifications();
+});
+$('role').innerHTML=Object.entries(groups).map(([k,title])=>'<optgroup label="'+esc(title)+'">'+directory.filter(p=>p.kind===k).map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+esc(({osc:'OSC',lead:'Department lead',engineer:'Engineer',student:'Student',lecturer:'Lecturer',staff:'Staff',department:esc(p.team),admin:'Admin'})[k])+'</option>').join('')+'</optgroup>').join('');
+$('role').setAttribute('aria-label','Preview as a named person');
+$('role').addEventListener('change',e=>{
+ actor=byId(e.target.value);role=requesterKinds.includes(actor.kind)?'requester':['admin','department'].includes(actor.kind)?actor.kind:'agent';
+ draft=newDraft();formStep=1;receivedId=null;query='';filter='all';dashboardStage='all';dashboardType='all';$('announce').textContent='';go(route(role,origin()));
+});
+$('menuToggle').addEventListener('click',()=>{menuOpen=!menuOpen;nav();if(menuOpen)$('mobileNav').querySelector('a')?.focus()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(notificationsOpen){closeNotifications();$('notificationBell').focus();return}
+ if(menuOpen){menuOpen=false;nav();$('menuToggle').focus()}
+});
+$('mobileNav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)render()});
+document.addEventListener('input',e=>{
+ if(e.target.id==='find'){query=e.target.value;filterRows(true)}
+ if(['issue','location','targetDate'].includes(e.target.name))draft[e.target.name]=e.target.value;
+ if(e.target.id==='templateText')$('templatePreview').textContent=renderTemplate(e.target.value,cases[0]);
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='newStatus')$('waitingReason').hidden=e.target.value!=='wait';
+ if(e.target.id==='dashboardType'){
+  dashboardType=e.target.value;
+  $('dashboardCounts').innerHTML=dashboardCounts();
+  $('dashboardQueue').innerHTML=dashboardQueue();
+  say('Case type filter applied.');
+ }
+ if(e.target.id==='caseType'){
+  draft.type=e.target.value;
+  const planned=draft.type==='planned';
+  $('targetDateRow').hidden=!planned;
+  $('detailsForm').elements.targetDate.required=planned;
+  $('detailsForm').elements.location.required=planned;
+ }
+ if(e.target.id==='statusFilter'){filter=e.target.value;filterRows(true)}
+ if(e.target.id==='topic'){draft.topic=e.target.value;const opts=services[draft.topic]||[];draft.service=opts.length===1?opts[0]:'';$('serviceField').innerHTML=serviceInput();if($('service'))$('service').required=true}
+ if(e.target.id==='service')draft.service=e.target.value;
+ if(e.target.id==='visibility'){const internal=e.target.value==='private';$('nextLabel').hidden=internal;$('sendReply').innerHTML=icon('send')+(internal?'Save internal note':'Send reply')}
+});
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');if(!button)return;
+ if(button.dataset.stage){
+  dashboardStage=button.dataset.stage;
+  document.querySelectorAll('.dashboardTile').forEach(tile=>tile.setAttribute('aria-pressed',String(tile===button)));
+  $('dashboardQueue').innerHTML=dashboardQueue();
+  say(stages.find(([key])=>key===dashboardStage)[1]+' filter applied.');
+  return;
+ }
+ if(button.id==='editDraft'){formStep=1;render();return}
+ const c=findCase(selected);if(!c)return;
+ if(button.id==='claim'&&assignCase(c,actor.id)){if(view==='assign')go(route(role,'case',c.id));else render(false);say('Assigned to '+actor.name+'.')}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.classList.contains('departmentTaskForm')&&role==='department'){
+  const item=workForDepartment().find(({task})=>task.id===Number(f.dataset.task));
+  const status=f.elements['task-status-'+f.dataset.task].value;
+  if(!item||item.c.status==='done'||!Object.hasOwn(taskStatuses,status)||item.task.status===status)return;
+  item.task.status=status;
+  recordEvent(item.c,'coordination',item.task.team+' · '+item.task.title+' → '+taskStatuses[status]+'.',true);
+  refresh('Department task updated.');
+  $('task-status-'+item.task.id)?.focus();
+  return;
+ }
+ if(f.id==='detailsForm'&&role==='requester'){
+  const field=f.elements.issue;if(!field.value.trim())return invalid(field,'Describe your request.');
+  if(!allowedTypes().includes(draft.type)||!serviceCategories[draft.service])return;
+  draft.location=f.elements.location.value.trim();
+  draft.targetDate=draft.type==='planned'?f.elements.targetDate.value:'';
+  if(draft.type==='planned'&&(!draft.location||!draft.targetDate))return invalid(f.elements.location,'Enter the campus location and target date.');
+  draft.issue=field.value.trim();formStep=2;render();say('Review your case.');
+ }else if(f.id==='submitRequest'&&role==='requester'&&view==='intake'&&formStep===2&&draft.issue&&allowedTypes().includes(draft.type)){
+  formStep=1;f.querySelector('button[type=submit]').disabled=true;
+  const t=++tick,id=nextNumber++,c={id,subject:draft.issue.length>60?draft.issue.slice(0,57)+'…':draft.issue,service:draft.service,type:draft.type,location:draft.location,targetDate:draft.targetDate,category:serviceCategories[draft.service],urgency:'normal',due:draft.type==='planned'?null:t+120,coordination:[],waitingFor:null,resolvedAt:null,status:'new',requester:actor.id,issue:draft.issue,next:'OSC will review your case and update you here.',team:'OSC',assignee:null,time:t,created:t,tasks:[],events:[]};
+  acknowledge(c);cases.push(c);receivedId=id;draft=newDraft();go(route(role,'case',id));say('Request received. '+caseRef(id));
+ }else if(f.id==='templateForm'&&actor.kind==='admin'){
+  const field=f.elements.template;if(!field.value.includes('{reference}'))return invalid(field,'Include {reference} so students receive their case reference.');
+  template=field.value.trim();refresh('Template saved.');
+ }else{
+  const c=findCase(selected);if(!c)return;
+  if(f.id==='coordinationForm'&&(canAssign(c)||canWrite(c))){
+   const team=f.elements.taskTeam.value,title=f.elements.taskTitle.value.trim(),due=f.elements.taskDue.value;
+   if(!taskDepartments.includes(team)||!due)return;
+   if(!title)return invalid(f.elements.taskTitle,'Enter a task title.');
+   (c.coordination??=[]).push({id:nextTask++,team,title,due,status:'pending'});
+   recordEvent(c,'coordination','Task assigned to '+team+': '+title+'.',true);
+   refresh('Department task added.');
+   $('taskTeam')?.focus();
+  }else if(f.id==='transferForm'){
+   const team=f.elements.transferTeam.value;
+   if(transfer(c,team)){go(route(role,origin()));say('Transferred to '+team+'.')}
+  }else if(f.id==='classificationForm'&&(canWrite(c)||canAssign(c))){
+   const category=f.elements.category.value, urgency=f.elements.urgency.value;
+   if(!categories.includes(category)||!Object.hasOwn(urgencies,urgency))return;
+   c.category=category;
+   c.urgency=urgency;
+   recordEvent(c,'classification','Classification updated.',true);
+   refresh('Classification saved.');
+   $('category').focus();
+  }else if(f.id==='assignForm'){
+   const field=f.elements.assignee;if(!field.value)return invalid(field,'Choose a colleague.');
+   if(assignCase(c,field.value)){if(view==='assign')go(route(role,'case',c.id));else render(false);say('Assignment saved.')}
+  }else if(f.id==='replyForm'&&(canWrite(c)||(role==='requester'&&c.status!=='done'))){
+   const field=f.elements.message,txt=field.value.trim();if(!txt)return invalid(field,'Write a message first.');
+   const internal=f.elements.visibility?.value==='private';
+   recordEvent(c,internal?'note':role==='requester'?'student':'update',txt,internal);
+   const next=f.elements.next?.value.trim();if(next&&!internal)c.next=next;
+   refresh(internal?'Internal note saved.':'Reply posted.');document.querySelector('.timeline h3')?.setAttribute('tabindex','-1');document.querySelector('.timeline h3')?.focus();
+  }else if(f.id==='stateForm'&&canWrite(c)){
+   const field=f.elements.reason,newState=f.elements.newStatus.value;if(!field.value.trim())return invalid(field,'Tell the requester what changed.');
+   if(newState==='done'&&(c.coordination||[]).some(task=>task.status!=='complete'))
+    return invalid(f.elements.newStatus,'Complete the department tasks before closing this case.');
+   const waitingFor=newState==='wait'?f.elements.waitingFor.value:null;
+   if(c.status===newState&&c.waitingFor===waitingFor)return invalid(f.elements.newStatus,'Choose a different status or waiting reason.');
+   c.status=newState;c.waitingFor=waitingFor;c.resolvedAt=newState==='done'?tick+1:null;
+   c.next=field.value.trim();recordEvent(c,'status',caseStatus(c)+' — '+c.next);refresh('Status and next action updated.');
+  }
+ }
+});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
+window.addEventListener('hashchange',()=>render());render(false);
+</script></body></html>
