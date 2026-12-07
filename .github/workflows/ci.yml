@@ -1,0 +1,77 @@
+name: Development checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit-and-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run tests with fail-closed runner
+        run: sh scripts/test_local.sh
+      - name: Validate supplied ticket evidence structure (if any)
+        run: |
+          if compgen -G 'evidence/skills/*.json' >/dev/null; then
+            python scripts/check_skill_evidence.py
+          else
+            echo 'NO_PUBLIC_TICKET_SKILL_EVIDENCE: historical evidence is retained locally'
+          fi
+      - name: Confirm docs and ticket graph exist
+        run: |
+          test -s AGENTS.md
+          test -s docs/PRODUCT_SPEC.md
+          python -m json.tool tickets/DEPENDENCIES.json >/dev/null
+  docker-scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker build (bootstrap only)
+        run: docker compose -f compose.dev.yml build
+      - name: Start and confirm scaffold liveness only
+        run: |
+          docker compose -f compose.dev.yml up -d
+          for n in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:8080/health/live; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f compose.dev.yml logs
+          exit 1
+      - name: Tear down
+        if: always()
+        run: docker compose -f compose.dev.yml down
+  case-ledger:
+    runs-on: ubuntu-latest
+    env:
+      HELP_LEDGER_FIXTURE: helpconnect_t004
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Start isolated PostgreSQL fixture
+        run: |
+          docker run --detach --rm --name helpconnect-t004-pg --network none \
+            --env POSTGRES_DB=helpconnect_t004 --env POSTGRES_USER=helpconnect_t004 \
+            --env POSTGRES_PASSWORD=synthetic-t004-only postgres:16
+          for attempt in {1..30}; do
+            if docker exec helpconnect-t004-pg pg_isready -q -h 127.0.0.1 -U helpconnect_t004 -d helpconnect_t004; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Apply ledger migration and test persistence and API authorisation
+        run: |
+          docker exec -i helpconnect-t004-pg psql -X -v ON_ERROR_STOP=1 -U helpconnect_t004 -d helpconnect_t004 < db/migrations/001_case_ledger.sql
+          python scripts/run_required_tests.py integration_tests
+      - name: Stop test PostgreSQL
+        if: always()
+        run: |
+          if docker container inspect helpconnect-t004-pg >/dev/null 2>&1; then
+            docker stop helpconnect-t004-pg
+          fi

@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: helpconnect_dev
       POSTGRES_PASSWORD: "${HELPCONNECT_DB_PASSWORD:?Set HELPCONNECT_DB_PASSWORD in .env before starting Docker Compose}"
     ports:
-      - "127.0.0.1:55432:5432"
+      - "127.0.0.1:${HELPCONNECT_DB_PORT:-55432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -1,6 +1,6 @@
 # HELPConnect development package
 
-HELPConnect coordinates campus requests, incidents, planned work and events. This package contains the current development plans, two standalone UI previews and a local PostgreSQL service for Windows development. The integrated application and its database migrations are pending import from the Windows checkout. The HTML previews use in-memory fixtures and can be opened directly in a browser.
+HELPConnect coordinates campus service cases. This repository includes the integrated Windows application, PostgreSQL migrations, synthetic tests, rollout plans and two standalone previews. The previews use in-memory fixtures and open directly in a browser.
 
 ## Public development boundaries
 
@@ -11,17 +11,40 @@ Use fictional people, cases and events. Use local fixtures or test doubles for i
 With Docker Desktop running in Linux container mode, open PowerShell in this directory and run:
 
 ```powershell
-if (-not (Test-Path -LiteralPath .env)) {
+if (-not (Test-Path -LiteralPath .env) -or
+    -not (Select-String -LiteralPath .env -Pattern '^HELPCONNECT_DB_PASSWORD=.+$' -Quiet)) {
     $helpconnectPassword = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
-    "HELPCONNECT_DB_PASSWORD=$helpconnectPassword" | Set-Content -LiteralPath .env -Encoding ascii
+    "`nHELPCONNECT_DB_PASSWORD=$helpconnectPassword" | Add-Content -LiteralPath .env -Encoding ascii
 }
-docker compose up -d --wait db
-docker compose exec -T db psql -U helpconnect_dev -d helpconnect_dev -v ON_ERROR_STOP=1 -c "SELECT 1;"
+docker --host npipe:////./pipe/docker_engine compose up -d --wait db
+docker --host npipe:////./pipe/docker_engine compose exec -T db psql -U helpconnect_dev -d helpconnect_dev -v ON_ERROR_STOP=1 -c "SELECT 1;"
 ```
 
-The database listens at `127.0.0.1:55432`. Both the local database name and development user are `helpconnect_dev`. Use the password in the local `.env` file. The named volume preserves data when you run `docker compose down`. Keep the existing `.env` with its volume. The PostgreSQL image applies initial credentials when it creates a new database directory.
+The database listens at `127.0.0.1:55432`. Both the local database name and development user are `helpconnect_dev`. Use the password in the local `.env` file. The named volume preserves data when you run `docker --host npipe:////./pipe/docker_engine compose down`. Keep the existing `.env` with its volume. The PostgreSQL image applies initial credentials when it creates a new database directory.
 
-Run the imported application's own migrations and synthetic seed procedure once its source is available. The local database starts empty apart from the standard PostgreSQL objects.
+If another service owns port 55432, set `$env:HELPCONNECT_DB_PORT = '55433'` before running Compose. The database still binds to loopback.
+
+The separate `compose.dev.yml` file runs the HTTP liveness scaffold and requires no database credentials.
+
+## Run the application and tests
+
+With Python and Docker Desktop running in Linux container mode, use the disposable synthetic pilot for application development. The pilot runs all migrations, creates synthetic fixtures and opens two loopback HTTP listeners. It talks to its own PostgreSQL 16 container through Docker. Compose provides a separate PostgreSQL endpoint for local SQL development.
+
+```powershell
+python -B scripts/run_local_pilot.py --engineer-demo
+```
+
+Open the printed `/pilot` link, choose a workspace and select its synthetic test identity. Ctrl+C stops the pilot and removes its database. Node.js and Windows Chrome are required for the browser regression.
+
+```powershell
+python -B scripts/run_required_tests.py tests
+python -B scripts/run_local_pilot.py --verify
+python -B integration_tests/browser/browser.py
+```
+
+See the [synthetic pilot guide](docs/LOCAL_SYNTHETIC_PILOT.md) for named engineer handover and durable retry, and the [test and release plan](docs/TEST_AND_RELEASE_PLAN.md) for the full PostgreSQL suite.
+
+Run the quality suite with `python -B scripts/run_required_tests.py quality_tests` in Linux. It exercises the POSIX shell runner.
 
 ## Development scope
 
@@ -31,3 +54,5 @@ Run the imported application's own migrations and synthetic seed procedure once 
 - [Agent dashboard preview](preview/HELPConnect-dashboard-preview.html)
 
 The plans include manual Event tickets and their delivery checklist before the event-system trigger. The Project Owner controls activation at each stage. The previews demonstrate selected workflows and contain sample data.
+
+See the [Windows import and continuation record](docs/WINDOWS_IMPORT.md) for source provenance, pending acceptance and work package order.

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELP Connect | Student support</title>
+  <link rel="stylesheet" href="/intake/intake.css">
+  <script src="/intake/intake.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="page masthead">
+      <span class="brand">HELP Connect</span>
+      <button id="sign-out" class="secondary" hidden>Sign out</button>
+    </div>
+  </header>
+  <main>
+    <div class="page">
+      <p id="alert" role="alert"></p>
+      <p id="announcement" class="visually-hidden" role="status"></p>
+
+      <p id="startup" role="status">Loading student support.</p>
+      <noscript>Enable JavaScript to sign in to student support.</noscript>
+      <section id="sign-in" hidden>
+        <h1 tabindex="-1">Student support</h1>
+        <form id="fixture-form">
+          <label for="fixture">Synthetic test account</label>
+          <select id="fixture" required>
+            <option value="">Choose an account</option>
+            <option value="synthetic-a">Test student A</option>
+            <option value="synthetic-b">Test student B</option>
+            <option value="synthetic-agent">Test OSC agent</option>
+            <option value="synthetic-restricted-agent">Test restricted OSC agent</option>
+            <!-- workspace test accounts -->
+          </select>
+          <button>Sign in</button>
+        </form>
+      </section>
+
+      <section id="student-home" hidden>
+        <h1 tabindex="-1">Get support</h1>
+        <section id="notices" aria-labelledby="notices-heading" hidden>
+          <h2 id="notices-heading">Service notices</h2>
+          <ul id="notice-list"></ul>
+        </section>
+        <form id="intake-form" autocomplete="off">
+          <label for="description">What do you need help with?</label>
+          <textarea id="description" required rows="4" maxlength="4000"></textarea>
+          <label for="category">Topic</label>
+          <select id="category" required></select>
+          <div id="questions"></div>
+          <div id="guidance" hidden>
+            <button type="button" class="secondary" id="find-guidance">Find approved guidance</button>
+            <ul id="guidance-list" aria-live="polite"></ul>
+          </div>
+          <button>Submit request</button>
+        </form>
+        <section id="pending-submission" aria-labelledby="pending-heading" hidden>
+          <h2 id="pending-heading">Earlier request awaiting confirmation</h2>
+          <p>Check for your case reference before submitting again.</p>
+          <button type="button" id="recover-submission">Check earlier request</button>
+          <div id="retire-submission" hidden>
+            <p>If you continue with a new request, the service will first check again and stop the earlier request if it has not been received.</p>
+            <button type="button" id="new-submission" class="secondary">Continue with a new request</button>
+          </div>
+        </section>
+        <section id="student-cases" aria-labelledby="cases-heading" hidden>
+          <h2 id="cases-heading">Your cases</h2>
+          <ul id="student-list" class="case-list"></ul>
+        </section>
+      </section>
+
+      <section id="agent-home" hidden>
+        <h1 tabindex="-1">OSC case queue</h1>
+        <form id="queue-filters" hidden>
+          <div><label for="queue-work">Assignment</label>
+            <select id="queue-work"><option value="">Team queue</option><option value="mine">My work</option><option value="unassigned">Unassigned</option></select></div>
+          <div><label for="queue-search">Search by subject, service or reference</label>
+            <input type="search" id="queue-search" maxlength="120" autocomplete="off"></div>
+          <div><label for="queue-status">Status</label><select id="queue-status"></select></div>
+          <div><label for="queue-service">Service</label><select id="queue-service"></select></div>
+          <div><label for="queue-priority">Priority</label>
+            <select id="queue-priority">
+              <option value="">All priorities</option>
+              <option value="review">Human assistance requested</option>
+            </select></div>
+          <button type="submit">Apply filters</button>
+        </form>
+        <details id="agent-activity" hidden>
+          <summary>My statistics</summary>
+          <form id="activity-period">
+            <fieldset><legend>Reporting period (Malaysia time)</legend>
+              <label for="activity-from">From</label><input type="date" id="activity-from" required>
+              <label for="activity-through">Through</label><input type="date" id="activity-through" required>
+            </fieldset>
+            <button>Show my statistics</button>
+          </form>
+          <dl id="activity-counts" aria-live="polite"></dl>
+        </details>
+        <p id="empty-queue" hidden>No cases in your queue.</p>
+        <ul id="agent-list" class="case-list"></ul>
+        <button id="more-cases" class="secondary" hidden>More cases</button>
+        <button id="refresh-queue" class="secondary">Refresh queue</button>
+      </section>
+
+      <section id="case" hidden>
+        <h1 id="case-heading" tabindex="-1">Case details</h1>
+        <dl id="case-details"></dl>
+        <section id="summary" aria-labelledby="summary-heading" hidden>
+          <h2 id="summary-heading">OSC summary</h2>
+          <dl id="summary-details"></dl>
+          <details id="full-issue" hidden>
+            <summary>Full description</summary>
+            <p id="full-description"></p>
+          </details>
+        </section>
+        <section aria-labelledby="conversation-heading">
+          <h2 id="conversation-heading">Case conversation</h2>
+          <button id="load-conversation" type="button" class="secondary">View conversation</button>
+          <div id="conversation-panel" hidden>
+            <ol id="conversation-history"></ol>
+            <form id="message-form">
+              <label for="message-kind">Update type</label>
+              <select id="message-kind"></select>
+              <label for="message-text">Message</label>
+              <textarea id="message-text" required maxlength="4000" rows="3"></textarea>
+              <button type="submit">Send update</button>
+            </form>
+          </div>
+        </section>
+        <section id="case-family" aria-labelledby="family-heading" hidden>
+          <h2 id="family-heading">Child cases</h2>
+          <ul id="child-list" class="case-list"></ul>
+          <form id="link-child">
+            <label for="child-reference">Existing child case reference</label>
+            <input id="child-reference" required autocomplete="off">
+            <button>Link child case</button>
+          </form>
+        </section>
+        <section id="assignment" hidden aria-labelledby="assignment-heading">
+          <h2 id="assignment-heading">Agent assignment</h2>
+          <p id="assignment-current"></p>
+          <p id="assignment-context"></p>
+          <form id="assignment-form">
+            <label for="assignment-to">Assign to</label><select id="assignment-to"></select>
+            <label for="assignment-note">Internal handoff context</label>
+            <textarea id="assignment-note" rows="2" maxlength="1000" required></textarea>
+            <label for="assignment-due">Follow-up due (Malaysia time, optional)</label>
+            <input type="datetime-local" id="assignment-due">
+            <button>Save assignment</button>
+          </form>
+        </section>
+        <div class="actions">
+          <button id="reopen-incident" hidden>Reopen my case</button>
+          <button id="assistance" hidden>Request human assistance</button>
+          <button id="case-back" class="secondary">Back</button>
+        </div>
+      </section>
+      <form id="case-lookup" hidden>
+        <label for="case-reference">Open a case by reference</label>
+        <input id="case-reference" type="text" required autocomplete="off"
+               pattern="[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}"
+               title="Enter the case reference exactly as shown when the request was received.">
+        <button>Open case</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

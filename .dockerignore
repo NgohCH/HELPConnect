@@ -1,0 +1,10 @@
+**
+!Dockerfile.dev
+!app/*.py
+!app/intake_ui/*.css
+!app/intake_ui/*.html
+!app/intake_ui/*.js
+!app/reporting_ui/*.css
+!app/reporting_ui/*.html
+!app/reporting_ui/*.js
+!tests/*.py

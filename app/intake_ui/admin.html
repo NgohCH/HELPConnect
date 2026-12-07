@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Service administration | HELPConnect</title>
+  <link rel="stylesheet" href="/intake/intake.css"><link rel="stylesheet" href="/intake/desk.css">
+  <script defer src="/intake/admin.js"></script>
+</head>
+<body class="desk">
+  <a class="skip" href="#main">Skip to service administration</a>
+  <aside class="rail"><div class="logotype"><b>HELP</b>Connect</div>
+    <nav aria-label="Workspace"><a href="/intake">Service desk</a><a href="#main" aria-current="page">Service administration</a></nav>
+  </aside>
+  <main id="main" class="desk-main">
+    <h1>Service administration</h1>
+    <div id="admin-status" role="status"></div>
+    <button id="connect" type="button" disabled>Sign in as synthetic service administrator</button>
+    <div id="admin-work" hidden>
+      <section><h2>Published services</h2><ul id="services"></ul><button type="button" id="new">New service</button></section>
+      <form id="policy"><h2>Service policy</h2>
+        <label for="slug">Service identifier</label><input id="slug" required pattern="[a-z][a-z0-9-]{0,39}">
+        <label for="label">Name shown to students</label><input id="label" required maxlength="100">
+        <label for="route">Intake route</label><select id="route"><option value="general">Ordinary OSC</option><option value="grievance">Restricted OSC</option></select>
+        <div class="field-pair"><label>First-response target (minutes)<input id="response" type="number" min="1" value="60" required></label>
+        <label>Resolution target (minutes)<input id="resolution" type="number" min="1" value="1440" required></label></div>
+        <fieldset><legend>Department tasks</legend><div id="tasks"></div><button type="button" class="secondary" id="add-task">Add department</button></fieldset>
+        <label for="remedy">Department responsible for the remedy</label><input id="remedy" required>
+        <fieldset><legend>Approved knowledge</legend><div id="articles"></div><button type="button" class="secondary" id="add-article">Add article</button></fieldset>
+        <fieldset id="preview-tools" hidden><legend>Workflow preview</legend>
+          <p>Simulation uses synthetic evidence. Operational publication requires named governance approval.</p>
+          <label for="preview-scenario">Synthetic scenario</label>
+          <select id="preview-scenario"><option value="ordinary">Ordinary completion</option><option value="refusal">Department refusal</option></select>
+          <label id="refusal-choice" hidden>Department refusing its assignment<input id="refusal-department"></label>
+          <button type="button" class="secondary" id="preview-draft">Preview draft</button>
+          <section id="preview-result" aria-live="polite"></section>
+        </fieldset>
+        <button>Publish service policy</button>
+      </form>
+      <form id="notice"><h2>Publish a service notice</h2>
+        <label>Title<input id="notice-title" required maxlength="160"></label>
+        <label>Message<textarea id="notice-message" required maxlength="1000"></textarea></label>
+        <label>Audience<select id="notice-target"><option value="">All synthetic students</option><option value="synthetic-person-a">Test student A</option><option value="synthetic-person-b">Test student B</option></select></label>
+        <label>Topic<select id="notice-topic"><option value="general">General support</option><option value="access">Access</option><option value="grievance">Confidential grievance</option></select></label>
+        <div class="field-pair"><label>Starts (local time)<input id="notice-start" required type="datetime-local"></label>
+        <label>Expires (local time)<input id="notice-end" required type="datetime-local"></label></div><button>Publish notice</button>
+      </form>
+      <section><h2>Notification rules</h2><div id="rules"></div></section>
+      <section><h2>First acknowledgement</h2>
+        <button type="button" id="receipt-load">Load current receipt template</button>
+        <form id="receipt-editor" hidden>
+          <label for="receipt-body">Receipt template</label>
+          <p id="receipt-guidance">Include {reference} and {next_step}. Changes apply to new cases.</p>
+          <textarea id="receipt-body" required maxlength="4000" aria-describedby="receipt-guidance"></textarea>
+          <button id="receipt-save">Save receipt template</button>
+        </form>
+        <p id="receipt-status" role="status"></p>
+      </section>
+      <section><h2>Policy history</h2><ul id="versions"></ul></section>
+    </div>
+  </main>
+</body></html>

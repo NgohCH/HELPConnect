@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:helpconnect:synthetic:registry-context:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "person_ref",
+    "lifecycle"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "person_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}(?![\\s\\S])"
+    },
+    "lifecycle": {
+      "enum": [
+        "current",
+        "former"
+      ]
+    }
+  }
+}
